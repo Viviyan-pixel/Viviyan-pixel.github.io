@@ -3,22 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eaf4f7">
-  <meta name="description" content="Explore PeakSMP: PvP, Lifesteal, Survival, custom features, events, and more.">
+  <meta name="theme-color" content="#edf5f7">
+  <meta name="description" content="Explore PeakSMP: PvP, Lifesteal, Survival, custom features, free kits, and community events.">
   <title>PeakSMP — A New Winter World</title>
 
   <style>
     :root {
-      --snow: #edf5f7;
+      color-scheme: light;
+      --page: #edf5f7;
       --paper: #f8fbfc;
+      --paper-raised: #fff;
       --ink: #13202b;
       --muted: #536675;
       --line: #cfdee5;
       --ice: #c9eff5;
-      --cyan: #38aabd;
+      --cyan: #278b9b;
       --deep: #102331;
-      --deep2: #193748;
+      --deep-soft: #193748;
       --max: 1160px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b111b;
+      --paper: #121d2b;
+      --paper-raised: #172435;
+      --ink: #edf5fa;
+      --muted: #a9bac7;
+      --line: #2b3c4b;
+      --ice: #c5d5ff;
+      --cyan: #7bd3df;
+      --deep: #0b131d;
+      --deep-soft: #152433;
     }
 
     * { box-sizing: border-box; }
@@ -33,7 +49,7 @@
       color: var(--ink);
       background:
         radial-gradient(ellipse at 86% 9%, rgba(116, 206, 220, .16), transparent 30%),
-        var(--snow);
+        var(--page);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
@@ -75,8 +91,8 @@
       position: sticky;
       z-index: 10;
       top: 0;
-      border-bottom: 1px solid rgba(207, 222, 229, .8);
-      background: rgba(248, 251, 252, .9);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 91%, transparent);
       backdrop-filter: blur(16px);
     }
 
@@ -85,14 +101,13 @@
       min-height: 74px;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--ink);
       font-weight: 950;
       letter-spacing: .07em;
       text-decoration: none;
@@ -110,12 +125,12 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 19px;
+      gap: 17px;
     }
 
     .nav-links a {
       color: var(--muted);
-      font-size: .86rem;
+      font-size: .84rem;
       font-weight: 650;
       text-decoration: none;
     }
@@ -124,11 +139,11 @@
 
     .button {
       display: inline-flex;
-      min-height: 45px;
+      min-height: 44px;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0 17px;
+      padding: 0 16px;
       border: 1px solid var(--deep);
       border-radius: 8px;
       background: var(--deep);
@@ -159,31 +174,37 @@
       color: var(--ink);
     }
 
-    .button.outline:hover { background: white; }
+    .button.outline:hover { background: var(--paper-raised); }
 
+    .theme-toggle,
     .menu-toggle {
-      display: none;
+      display: inline-grid;
       width: 40px;
       height: 40px;
+      flex: 0 0 auto;
+      place-items: center;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--paper);
+      border-radius: 9px;
+      background: var(--paper-raised);
+      color: var(--ink);
       cursor: pointer;
     }
 
+    .theme-toggle { font-size: 1.12rem; }
+    .menu-toggle { display: none; }
+
     .hero {
       position: relative;
-      min-height: 620px;
       overflow: hidden;
+      color: #f4fbfc;
       background:
         radial-gradient(ellipse at 75% 32%, rgba(88, 194, 209, .28), transparent 32%),
         linear-gradient(120deg, #102331, #183b4b 70%, #206073);
-      color: #f4fbfc;
     }
 
     .hero-inner {
       display: grid;
-      min-height: 620px;
+      min-height: 600px;
       grid-template-columns: 1.08fr .92fr;
       align-items: center;
       gap: 45px;
@@ -194,7 +215,7 @@
 
     .hero h1 {
       max-width: 700px;
-      margin-bottom: 20px;
+      margin: 0 0 20px;
       font-size: clamp(3.5rem, 8vw, 6.7rem);
       line-height: .9;
       letter-spacing: -.075em;
@@ -292,7 +313,7 @@
       background: rgba(255,255,255,.06);
     }
 
-    .section { padding-block: 78px; }
+    .section { padding-block: 76px; }
 
     .section-heading {
       display: flex;
@@ -305,19 +326,22 @@
     .eyebrow {
       display: inline-block;
       margin-bottom: 10px;
-      color: #318b9c;
+      color: var(--cyan);
       font-size: .72rem;
       font-weight: 900;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
 
+    h1, h2, h3, p { margin-top: 0; }
+
     .section-heading h2, .staff-intro h2 {
       margin-bottom: 4px;
       font-size: clamp(2.15rem, 5vw, 3.65rem);
       line-height: 1.02;
       letter-spacing: -.06em;
-      text-shadow: 0 2px 0 #d5e0e5, 0 8px 20px rgba(20,54,68,.1);
+      text-shadow: 0 2px 0 color-mix(in srgb, var(--line) 75%, transparent),
+                   0 8px 20px rgba(20,54,68,.1);
     }
 
     .section-heading > p {
@@ -336,7 +360,7 @@
     .card {
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--paper);
+      background: var(--paper-raised);
       box-shadow: 0 8px 25px rgba(23, 55, 70, .045);
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
@@ -356,13 +380,13 @@
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: #e8f4f6;
+      background: color-mix(in srgb, var(--page) 75%, var(--paper-raised));
       font-size: 1.4rem;
     }
 
     .mode-tag {
       margin-bottom: 5px;
-      color: #318b9c;
+      color: var(--cyan);
       font-size: .7rem;
       font-weight: 900;
       letter-spacing: .13em;
@@ -373,7 +397,6 @@
     .mode-card p { margin: 0; color: var(--muted); }
 
     .feature-grid { grid-template-columns: repeat(3, 1fr); }
-
     .feature-card { padding: 19px; }
     .feature-icon { margin-bottom: 11px; font-size: 1.45rem; }
     .feature-card h3 { margin-bottom: 5px; font-size: 1rem; }
@@ -390,12 +413,7 @@
       background: linear-gradient(125deg, #e1f4f6, #f8fbfc 65%);
     }
 
-    .kits h2 {
-      margin-bottom: 9px;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.05;
-    }
-
+    .kits h2 { margin-bottom: 9px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
     .kits p { margin: 0; color: var(--muted); }
 
     .kit-list {
@@ -418,7 +436,7 @@
 
     .store-subtitle {
       margin: 28px 0 15px;
-      color: #318b9c;
+      color: var(--cyan);
       font-size: .75rem;
       font-weight: 900;
       letter-spacing: .14em;
@@ -436,18 +454,15 @@
       border-bottom: 1px solid var(--line);
       background:
         radial-gradient(circle at 50% 15%, rgba(93, 185, 202, .17), transparent 55%),
-        #e8f2f5;
+        color-mix(in srgb, var(--page) 80%, var(--paper-raised));
       font-size: 2.4rem;
     }
 
     .store-info { padding: 17px; }
     .store-info h3 { margin-bottom: 2px; font-size: 1.14rem; }
-    .price { margin-bottom: 13px; color: #247f90; font-weight: 900; }
+    .price { margin-bottom: 13px; color: var(--cyan); font-weight: 900; }
 
-    .purchase {
-      width: 100%;
-      justify-content: space-between;
-    }
+    .purchase { width: 100%; justify-content: space-between; }
 
     .crate-preview {
       display: block;
@@ -456,7 +471,7 @@
       padding: 8px 10px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      background: #f5fafb;
+      background: var(--page);
       color: var(--muted);
       cursor: pointer;
     }
@@ -477,7 +492,7 @@
 
     .event-label {
       margin-bottom: 10px;
-      color: #318b9c;
+      color: var(--cyan);
       font-size: .72rem;
       font-weight: 900;
       letter-spacing: .13em;
@@ -488,10 +503,7 @@
     .event-card p { color: var(--muted); }
     .event-date { margin: 13px 0; color: var(--muted); font-size: .87rem; }
 
-    .connect-panel {
-      max-width: 720px;
-      padding: 24px;
-    }
+    .connect-card { max-width: 720px; padding: 24px; }
 
     .address-row {
       display: flex;
@@ -502,24 +514,24 @@
       padding: 12px;
       border: 1px solid var(--line);
       border-radius: 9px;
-      background: white;
+      background: var(--page);
     }
 
-    .address-row code { overflow-wrap: anywhere; color: #247f90; font-size: .93rem; }
+    .address-row code { overflow-wrap: anywhere; color: var(--cyan); font-size: .93rem; }
 
     #copy-ip {
       margin-top: 13px;
       padding: 9px 13px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      background: #f4fafb;
+      background: var(--paper);
       cursor: pointer;
     }
 
     #copy-status, #form-status {
       min-height: 22px;
       margin: 10px 0 0;
-      color: #247f90;
+      color: var(--cyan);
       font-size: .85rem;
     }
 
@@ -534,7 +546,7 @@
       padding: 24px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--paper);
+      background: var(--paper-raised);
       box-shadow: 0 8px 25px rgba(23, 55, 70, .045);
     }
 
@@ -550,7 +562,7 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       outline: none;
-      background: white;
+      background: var(--page);
       color: var(--ink);
     }
 
@@ -597,7 +609,6 @@
     }
 
     .discord-copy, .discord-art { position: relative; z-index: 1; }
-
     .discord-card .eyebrow { color: #bcebf0; }
 
     .discord-card h2 {
@@ -674,6 +685,45 @@
 
     .reveal.visible { opacity: 1; transform: none; }
 
+    /* Dark theme surfaces */
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse at 86% 9%, rgba(58, 137, 161, .13), transparent 30%),
+        var(--page);
+    }
+
+    html[data-theme="dark"] .card,
+    html[data-theme="dark"] .staff-form {
+      background: linear-gradient(145deg, #172435, #101a27);
+    }
+
+    html[data-theme="dark"] .kits {
+      border-color: var(--line);
+      background: linear-gradient(125deg, #152536, #101a27 70%);
+    }
+
+    html[data-theme="dark"] .kit-item,
+    html[data-theme="dark"] .store-art {
+      background: #101a27;
+    }
+
+    html[data-theme="dark"] .crate-preview,
+    html[data-theme="dark"] #copy-ip {
+      background: #172435;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] .address-row {
+      background: #0a121d;
+    }
+
+    html[data-theme="dark"] .section-heading h2,
+    html[data-theme="dark"] .staff-intro h2 {
+      text-shadow: 0 4px 20px rgba(0,0,0,.35);
+    }
+
     /* Desktop custom cursor */
     .cursor-dot, .cursor-ring {
       display: none;
@@ -695,8 +745,8 @@
     .cursor-ring {
       width: 34px;
       height: 34px;
-      border: 1px solid rgba(185, 240, 246, .9);
-      box-shadow: 0 0 17px rgba(56, 170, 189, .42);
+      border: 1px solid rgba(39, 139, 155, .85);
+      box-shadow: 0 0 17px rgba(56, 170, 189, .35);
       transition: width .18s ease, height .18s ease, border-color .18s ease;
     }
 
@@ -707,10 +757,9 @@
     body.cursor-ready.cursor-hovering .cursor-ring {
       width: 47px;
       height: 47px;
-      border-color: #fff;
+      border-color: var(--cyan);
     }
 
-    /* Low-angle card tilt for mouse users */
     .card.tilt-enabled {
       transform-style: preserve-3d;
       transition: transform .18s ease, border-color .2s ease, box-shadow .2s ease;
@@ -726,7 +775,7 @@
 
     @media (max-width: 900px) {
       .nav-links { gap: 10px; }
-      .nav-links a { font-size: .78rem; }
+      .nav-links a { font-size: .77rem; }
       .hero-inner { grid-template-columns: 1fr; min-height: 0; }
       .hero-visual { min-height: 350px; }
       .mode-grid { grid-template-columns: 1fr; }
@@ -741,10 +790,10 @@
       .nav { min-height: 66px; flex-wrap: wrap; padding-block: 8px; }
       .brand { font-size: .88rem; }
       .brand img { width: 38px; height: 38px; }
-      .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
+      .menu-toggle { display: inline-grid; margin-left: auto; }
       .nav-links {
         display: none;
-        order: 4;
+        order: 5;
         width: 100%;
         align-items: stretch;
         flex-direction: column;
@@ -754,6 +803,7 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 8px 2px; font-size: .9rem; }
       .nav > .button { min-height: 38px; padding-inline: 10px; font-size: .78rem; }
+      .theme-toggle { width: 38px; height: 38px; }
       .hero-inner { padding-block: 52px 25px; gap: 27px; }
       .hero h1 { font-size: clamp(3.3rem, 17vw, 5rem); }
       .hero-visual { min-height: 290px; }
@@ -809,7 +859,10 @@
         <a href="#staff">Staff</a>
       </div>
 
-      <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      <button class="theme-toggle" id="theme-toggle" type="button"
+              aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light and dark mode">☾</button>
+
+      <a class="button" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
     </nav>
   </header>
 
@@ -838,7 +891,7 @@
       </div>
 
       <div class="container hero-bottom">
-        <span class="hero-chip">⚔ PvP</span>
+        <span class="hero-chip">⚔️ PvP</span>
         <span class="hero-chip">❤️ Lifesteal</span>
         <span class="hero-chip">🏔️ Survival</span>
         <span class="hero-chip">🎒 Free kits</span>
@@ -971,7 +1024,7 @@
         <p>Java and Bedrock use the same IP. The Bedrock port is coming soon.</p>
       </div>
 
-      <article class="card connect-panel tilt-card reveal">
+      <article class="card connect-card tilt-card reveal">
         <h3>Server address</h3>
         <div class="address-row"><span>Java IP</span><code>play.peaksmp.lol</code></div>
         <div class="address-row"><span>Bedrock IP</span><code>play.peaksmp.lol</code></div>
@@ -1071,6 +1124,44 @@
 
   <script>
     const SERVER_IP = "play.peaksmp.lol";
+    const THEME_KEY = "peaksmp-theme";
+
+    const themeButton = document.getElementById("theme-toggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+
+      const isDark = theme === "dark";
+      themeButton.textContent = isDark ? "☀" : "☾";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        // The selected theme still works for this page view if storage is unavailable.
+      }
+    }
+
+    let initialTheme = "light";
+    try {
+      if (localStorage.getItem(THEME_KEY) === "dark") initialTheme = "dark";
+    } catch {
+      initialTheme = "light";
+    }
+    setTheme(initialTheme);
+
+    themeButton.addEventListener("click", () => {
+      const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+    });
 
     const menuButton = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
@@ -1158,12 +1249,8 @@
       animateCursor();
 
       document.querySelectorAll("a, button, summary").forEach((element) => {
-        element.addEventListener("pointerenter", () => {
-          document.body.classList.add("cursor-hovering");
-        });
-        element.addEventListener("pointerleave", () => {
-          document.body.classList.remove("cursor-hovering");
-        });
+        element.addEventListener("pointerenter", () => document.body.classList.add("cursor-hovering"));
+        element.addEventListener("pointerleave", () => document.body.classList.remove("cursor-hovering"));
       });
 
       document.querySelectorAll(".tilt-card").forEach((card) => {

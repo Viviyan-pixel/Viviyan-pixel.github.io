@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101812">
-  <meta name="description" content="Celebrate the season on PeakSMP: PvP, Lifesteal, Survival, free kits, and holiday events.">
+  <meta name="description" content="Join PeakSMP for PvP, Lifesteal, Survival, holiday events, and more.">
   <title>PeakSMP — Holiday Season</title>
 
   <style>
@@ -12,7 +12,7 @@
       color-scheme: dark;
       --page: #101812;
       --paper: #17231a;
-      --paper-raised: #1d2b20;
+      --raised: #1d2b20;
       --ink: #f7f4e9;
       --muted: #c1c6b7;
       --line: #394a38;
@@ -27,7 +27,7 @@
       color-scheme: light;
       --page: #f4f3e9;
       --paper: #fffdf5;
-      --paper-raised: #ffffff;
+      --raised: #ffffff;
       --ink: #202a20;
       --muted: #596657;
       --line: #d8ddce;
@@ -75,7 +75,7 @@
     .flake {
       position: absolute;
       top: -14px;
-      color: rgba(255, 255, 255, .7);
+      color: rgba(255, 255, 255, .68);
       animation: snowfall linear infinite;
     }
 
@@ -158,7 +158,7 @@
       color: var(--ink);
     }
 
-    .button.ghost:hover { background: var(--paper-raised); }
+    .button.ghost:hover { background: var(--raised); }
 
     .theme-toggle, .menu-toggle {
       display: inline-grid;
@@ -227,16 +227,16 @@
       text-shadow: 0 3px 0 #344b37, 0 11px 26px rgba(0,0,0,.4);
     }
 
-    .hero h1 span { display: block; color: #f0c66a; }
+    .hero h1 span { display: block; color: var(--gold); }
 
     .hero-copy {
       max-width: 550px;
-      margin-bottom: 25px;
+      margin-bottom: 23px;
       color: #e1e8dc;
       font-size: 1.05rem;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .actions, .shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .hero-visual {
       position: relative;
@@ -298,6 +298,27 @@
       font-size: .85rem;
       backdrop-filter: blur(9px);
     }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .shortcut {
+      padding: 11px 14px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 8px;
+      background: rgba(16, 24, 18, .4);
+      color: #fff9ec;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .shortcut:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); }
+    .shortcut.discord { border-color: var(--gold); background: var(--gold); color: #241b0c; }
 
     .hero-chips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0 0 25px; }
 
@@ -372,7 +393,7 @@
     .kits p { margin: 0; color: var(--muted); }
 
     .kit-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .kit-item { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper-raised); font-size: .9rem; }
+    .kit-item { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--raised); font-size: .9rem; }
     .kit-item span { margin-right: 7px; color: var(--green); }
 
     .store-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
@@ -397,7 +418,7 @@
       border-bottom: 1px solid var(--line);
       background:
         radial-gradient(circle at 50% 15%, rgba(240,198,106,.17), transparent 55%),
-        var(--paper-raised);
+        var(--raised);
       font-size: 2.4rem;
     }
 
@@ -458,7 +479,8 @@
       padding: 9px 13px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      background: var(--paper-raised);
+      background: var(--raised);
+      color: var(--ink);
       cursor: pointer;
     }
 
@@ -534,7 +556,7 @@
       letter-spacing: -.06em;
     }
 
-    .discord-card h2 span { color: #f0c66a; }
+    .discord-card h2 span { color: var(--gold); }
     .discord-card p { max-width: 450px; color: #e2e8d9; }
 
     .discord-art {
@@ -549,6 +571,8 @@
       font-size: 4.3rem;
       transform: rotate(8deg);
     }
+
+    .discord-art span { transform: rotate(-8deg); }
 
     footer { border-top: 1px solid var(--line); background: #0c1510; color: #f5f2e7; }
 
@@ -580,31 +604,48 @@
     .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
-    .cursor-dot, .cursor-ring {
+    /* Snowflake cursor for mouse users */
+    .cursor-snow, .cursor-glow {
       display: none;
       position: fixed;
       z-index: 100;
       top: 0;
       left: 0;
-      border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%);
     }
 
-    .cursor-dot { width: 7px; height: 7px; background: #fff8df; }
+    .cursor-snow {
+      color: #fff4ca;
+      font-size: 22px;
+      line-height: 1;
+      text-shadow: 0 0 7px #fff, 0 0 17px #f0c66a, 0 0 28px rgba(217,75,75,.8);
+      transition: transform .15s ease, color .15s ease;
+    }
 
-    .cursor-ring {
+    .cursor-glow {
       width: 34px;
       height: 34px;
-      border: 1px solid rgba(240,198,106,.85);
-      box-shadow: 0 0 16px rgba(240,198,106,.3);
-      transition: width .18s ease, height .18s ease;
+      border: 1px solid rgba(240,198,106,.75);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(240,198,106,.25), inset 0 0 10px rgba(50,115,75,.2);
+      transition: width .18s ease, height .18s ease, border-color .18s ease;
     }
 
     body.cursor-ready, body.cursor-ready a, body.cursor-ready button { cursor: none; }
     body.cursor-ready input, body.cursor-ready textarea { cursor: text; }
-    body.cursor-ready .cursor-dot, body.cursor-ready .cursor-ring { display: block; }
-    body.cursor-ready.cursor-hovering .cursor-ring { width: 46px; height: 46px; }
+    body.cursor-ready .cursor-snow, body.cursor-ready .cursor-glow { display: block; }
+
+    body.cursor-ready.cursor-hovering .cursor-glow {
+      width: 48px;
+      height: 48px;
+      border-color: var(--red);
+    }
+
+    body.cursor-ready.cursor-hovering .cursor-snow {
+      color: var(--gold);
+      transform: translate(-50%, -50%) rotate(35deg) scale(1.25);
+    }
 
     .tilt-enabled {
       transform-style: preserve-3d;
@@ -615,7 +656,10 @@
       transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
     }
 
-    html[data-theme="light"] .kits { background: linear-gradient(125deg, #e7f2e5, #fffdf5 70%); }
+    html[data-theme="light"] .kits {
+      background: linear-gradient(125deg, #e7f2e5, #fffdf5 70%);
+    }
+
     html[data-theme="light"] .discord-section { background: #e4eee6; }
 
     @media (max-width: 900px) {
@@ -636,7 +680,15 @@
       .brand { font-size: .88rem; }
       .brand img { width: 37px; height: 37px; }
       .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
-      .nav-links { display: none; order: 6; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding-bottom: 8px; }
+      .nav-links {
+        display: none;
+        order: 6;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 8px;
+      }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 8px 2px; font-size: .9rem; }
       .nav > .button { min-height: 38px; padding-inline: 10px; font-size: .76rem; }
@@ -653,10 +705,11 @@
       .discord-art { width: 95px; height: 95px; justify-self: start; font-size: 3rem; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .copyright { flex-direction: column; }
+      .shortcuts { gap: 8px; }
     }
 
     @media (hover: none), (prefers-reduced-motion: reduce) {
-      .cursor-dot, .cursor-ring { display: none !important; }
+      .cursor-snow, .cursor-glow { display: none !important; }
       .tilt-enabled:hover { transform: translateY(-3px); }
     }
 
@@ -675,8 +728,8 @@
 
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-snow" aria-hidden="true">❄</div>
 
   <header>
     <div class="lights" aria-hidden="true"></div>
@@ -714,6 +767,13 @@
           <div class="actions">
             <a class="button" href="#connect">Join the server ↓</a>
             <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+          </div>
+
+          <div class="shortcuts" aria-label="Quick links">
+            <a class="shortcut" href="#store">🛒 Store</a>
+            <a class="shortcut" href="#features">✨ Features</a>
+            <a class="shortcut" href="#events">🎉 Events</a>
+            <a class="shortcut discord" href="#discord">💬 Join Discord ↗</a>
           </div>
         </div>
 
@@ -787,21 +847,21 @@
 
       <h3 class="subheading" id="ranks">— 01 / Network ranks · Prices in INR</h3>
       <div class="grid store">
-        <article class="card store-card tilt-card reveal"><div class="store-art">🛡️</div><div class="store-info"><h3>FrostBorn</h3><div class="price">₹749</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card tilt-card reveal"><div class="store-art">❄️</div><div class="store-info"><h3>SnowFlake</h3><div class="price">₹599</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card tilt-card reveal"><div class="store-art">💎</div><div class="store-info"><h3>Glacier</h3><div class="price">₹349</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card tilt-card reveal"><div class="store-art">🏔️</div><div class="store-info"><h3>Blizzard</h3><div class="price">₹299</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card tilt-card reveal"><div class="store-art">✨</div><div class="store-info"><h3>Aurora</h3><div class="price">₹149</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card tilt-card reveal"><div class="store-art">🛡️</div><div class="store-info"><h3>FrostBorn</h3><div class="price">₹749</div><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card tilt-card reveal"><div class="store-art">❄️</div><div class="store-info"><h3>SnowFlake</h3><div class="price">₹599</div><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card tilt-card reveal"><div class="store-art">💎</div><div class="store-info"><h3>Glacier</h3><div class="price">₹349</div><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card tilt-card reveal"><div class="store-art">🏔️</div><div class="store-info"><h3>Blizzard</h3><div class="price">₹299</div><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card tilt-card reveal"><div class="store-art">✨</div><div class="store-info"><h3>Aurora</h3><div class="price">₹149</div><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
       </div>
 
       <h3 class="subheading" id="keys">— 02 / The key vault</h3>
       <p class="fine-print">Crate previews are visual effects only; they do not show or award loot.</p>
       <div class="grid store">
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🔮 EPIC KEY</h3><div class="price">₹20 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🎉 Mythic Key</h3><div class="price">₹30 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🧸 Spawner Key</h3><div class="price">₹35 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>📅 Legendary Key</h3><div class="price">₹40 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>👑 PEAK KEY</h3><div class="price">₹50 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🔮 EPIC KEY</h3><div class="price">₹20 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🎉 Mythic Key</h3><div class="price">₹30 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🧸 Spawner Key</h3><div class="price">₹35 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>📅 Legendary Key</h3><div class="price">₹40 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>👑 PEAK KEY</h3><div class="price">₹50 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button red purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
       </div>
     </section>
 
@@ -861,7 +921,7 @@
             <div class="field full"><label for="reason">Why would you be a good fit?</label><textarea id="reason" name="reason" required minlength="20" maxlength="1000" placeholder="Tell us how you would help players and the community."></textarea></div>
           </div>
           <button class="button red" type="submit">Prepare application</button>
-          <p class="note">Copy the prepared message and paste it into the correct Discord channel.</p>
+          <p class="fine-print">Copy the prepared message and paste it into the correct Discord channel.</p>
           <p id="form-status" role="status" aria-live="polite"></p>
           <textarea id="application-output" aria-label="Prepared application to copy manually" readonly hidden></textarea>
           <a class="button ghost" id="discord-application-link" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer" hidden>Open Discord to send it ↗</a>
@@ -872,13 +932,13 @@
     <section class="discord-section" id="discord">
       <div class="container">
         <div class="discord-card reveal">
-          <div class="discord-copy">
+          <div>
             <span class="eyebrow">The PeakSMP community</span>
             <h2>Meet you on <span>Discord.</span></h2>
             <p>Find teammates, keep up with server news, and get help from the community.</p>
             <a class="button" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
           </div>
-          <div class="discord-art" aria-hidden="true"><span>🎮</span></div>
+          <div class="discord-art" aria-hidden="true">🎮</div>
         </div>
       </div>
     </section>
@@ -911,15 +971,19 @@
       themeButton.textContent = dark ? "☀" : "☾";
       themeButton.setAttribute("aria-pressed", String(dark));
       themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+
       if (save) {
-        try { localStorage.setItem(THEME_KEY, theme); } catch { /* Theme still changes for this visit. */ }
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch {
+          // Theme still changes for this visit if storage is unavailable.
+        }
       }
     }
 
     try {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme, false);
-      else applyTheme("dark", false);
+      const saved = localStorage.getItem(THEME_KEY);
+      applyTheme(saved === "light" ? "light" : "dark", false);
     } catch {
       applyTheme("dark", false);
     }
@@ -955,6 +1019,7 @@
 
     if (!reducedMotion) {
       const snow = document.getElementById("snow");
+
       for (let i = 0; i < 30; i += 1) {
         const flake = document.createElement("span");
         flake.className = "flake";
@@ -969,6 +1034,7 @@
     }
 
     const revealItems = document.querySelectorAll(".reveal");
+
     if ("IntersectionObserver" in window && !reducedMotion) {
       const observer = new IntersectionObserver((entries, currentObserver) => {
         entries.forEach((entry) => {
@@ -978,33 +1044,39 @@
           }
         });
       }, { threshold: 0.12 });
+
       revealItems.forEach((item) => observer.observe(item));
     } else {
       revealItems.forEach((item) => item.classList.add("visible"));
     }
 
     if (canUseEffects) {
-      const ring = document.querySelector(".cursor-ring");
-      const dot = document.querySelector(".cursor-dot");
-      let x = -100, y = -100, ringX = x, ringY = y;
+      const snowCursor = document.querySelector(".cursor-snow");
+      const glowCursor = document.querySelector(".cursor-glow");
+      let pointerX = -100;
+      let pointerY = -100;
+      let glowX = pointerX;
+      let glowY = pointerY;
+
       document.body.classList.add("cursor-ready");
 
       window.addEventListener("pointermove", (event) => {
         if (event.pointerType !== "mouse") return;
-        x = event.clientX;
-        y = event.clientY;
-        dot.style.left = `${x}px`;
-        dot.style.top = `${y}px`;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        snowCursor.style.left = `${pointerX}px`;
+        snowCursor.style.top = `${pointerY}px`;
       });
 
-      function moveRing() {
-        ringX += (x - ringX) * .18;
-        ringY += (y - ringY) * .18;
-        ring.style.left = `${ringX}px`;
-        ring.style.top = `${ringY}px`;
-        requestAnimationFrame(moveRing);
+      function animateCursor() {
+        glowX += (pointerX - glowX) * .2;
+        glowY += (pointerY - glowY) * .2;
+        glowCursor.style.left = `${glowX}px`;
+        glowCursor.style.top = `${glowY}px`;
+        requestAnimationFrame(animateCursor);
       }
-      moveRing();
+
+      animateCursor();
 
       document.querySelectorAll("a, button").forEach((element) => {
         element.addEventListener("pointerenter", () => document.body.classList.add("cursor-hovering"));
@@ -1013,13 +1085,15 @@
 
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.classList.add("tilt-enabled");
+
         card.addEventListener("pointermove", (event) => {
-          const box = card.getBoundingClientRect();
-          const px = (event.clientX - box.left) / box.width;
-          const py = (event.clientY - box.top) / box.height;
-          card.style.setProperty("--tilt-y", `${(px - .5) * 5}deg`);
-          card.style.setProperty("--tilt-x", `${(.5 - py) * 5}deg`);
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width;
+          const y = (event.clientY - bounds.top) / bounds.height;
+          card.style.setProperty("--tilt-y", `${(x - .5) * 5}deg`);
+          card.style.setProperty("--tilt-x", `${(.5 - y) * 5}deg`);
         });
+
         card.addEventListener("pointerleave", () => {
           card.style.setProperty("--tilt-x", "0deg");
           card.style.setProperty("--tilt-y", "0deg");
@@ -1029,6 +1103,7 @@
 
     document.getElementById("copy-ip").addEventListener("click", async () => {
       const status = document.getElementById("copy-status");
+
       try {
         await navigator.clipboard.writeText(SERVER_IP);
         status.textContent = "Server IP copied!";
@@ -1044,6 +1119,7 @@
         void card.offsetWidth;
         card.classList.add("crate-opening");
         button.textContent = "Preview only — no loot awarded";
+
         window.setTimeout(() => {
           card.classList.remove("crate-opening");
           button.textContent = "Preview crate opening";
@@ -1071,6 +1147,7 @@
 
       const output = document.getElementById("application-output");
       const status = document.getElementById("form-status");
+
       output.hidden = false;
       output.value = application;
       document.getElementById("discord-application-link").hidden = false;

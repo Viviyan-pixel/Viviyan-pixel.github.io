@@ -1,40 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf5f7">
-  <meta name="description" content="Explore PeakSMP: PvP, Lifesteal, Survival, custom features, free kits, and community events.">
-  <title>PeakSMP — A New Winter World</title>
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="Celebrate the season on PeakSMP: PvP, Lifesteal, Survival, free kits, and holiday events.">
+  <title>PeakSMP — Holiday Season</title>
 
   <style>
     :root {
-      color-scheme: light;
-      --page: #edf5f7;
-      --paper: #f8fbfc;
-      --paper-raised: #fff;
-      --ink: #13202b;
-      --muted: #536675;
-      --line: #cfdee5;
-      --ice: #c9eff5;
-      --cyan: #278b9b;
-      --deep: #102331;
-      --deep-soft: #193748;
-      --max: 1160px;
+      color-scheme: dark;
+      --page: #101812;
+      --paper: #17231a;
+      --paper-raised: #1d2b20;
+      --ink: #f7f4e9;
+      --muted: #c1c6b7;
+      --line: #394a38;
+      --red: #d94b4b;
+      --green: #32734b;
+      --gold: #f0c66a;
+      --deep: #111a14;
+      --max: 1120px;
     }
 
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --page: #0b111b;
-      --paper: #121d2b;
-      --paper-raised: #172435;
-      --ink: #edf5fa;
-      --muted: #a9bac7;
-      --line: #2b3c4b;
-      --ice: #c5d5ff;
-      --cyan: #7bd3df;
-      --deep: #0b131d;
-      --deep-soft: #152433;
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #f4f3e9;
+      --paper: #fffdf5;
+      --paper-raised: #ffffff;
+      --ink: #202a20;
+      --muted: #596657;
+      --line: #d8ddce;
+      --red: #a92f38;
+      --green: #286343;
+      --gold: #9c7016;
+      --deep: #16271c;
     }
 
     * { box-sizing: border-box; }
@@ -48,7 +48,7 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 86% 9%, rgba(116, 206, 220, .16), transparent 30%),
+        radial-gradient(ellipse at 10% 5%, rgba(50, 115, 75, .14), transparent 32%),
         var(--page);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.65;
@@ -56,17 +56,13 @@
 
     a { color: inherit; }
     button, input, textarea { font: inherit; }
-    button { color: inherit; }
 
     .container {
       width: min(var(--max), calc(100% - 40px));
       margin-inline: auto;
     }
 
-    main, footer {
-      position: relative;
-      z-index: 2;
-    }
+    main, footer { position: relative; z-index: 2; }
 
     .snow {
       position: fixed;
@@ -78,13 +74,13 @@
 
     .flake {
       position: absolute;
-      top: -15px;
-      color: rgba(67, 117, 137, .45);
+      top: -14px;
+      color: rgba(255, 255, 255, .7);
       animation: snowfall linear infinite;
     }
 
     @keyframes snowfall {
-      to { transform: translate3d(35px, 110vh, 0) rotate(360deg); }
+      to { transform: translate3d(30px, 110vh, 0) rotate(360deg); }
     }
 
     header {
@@ -92,16 +88,16 @@
       z-index: 10;
       top: 0;
       border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--paper) 91%, transparent);
-      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--page) 91%, transparent);
+      backdrop-filter: blur(14px);
     }
 
     .nav {
       display: flex;
-      min-height: 74px;
+      min-height: 72px;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -119,23 +115,17 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       object-fit: cover;
-      box-shadow: 0 5px 16px rgba(13, 52, 70, .12);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 17px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 17px; }
 
     .nav-links a {
       color: var(--muted);
       font-size: .84rem;
-      font-weight: 650;
       text-decoration: none;
     }
 
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a:hover { color: var(--gold); }
 
     .button {
       display: inline-flex;
@@ -144,40 +134,33 @@
       justify-content: center;
       gap: 8px;
       padding: 0 16px;
-      border: 1px solid var(--deep);
+      border: 1px solid var(--gold);
       border-radius: 8px;
-      background: var(--deep);
-      color: white;
-      font-weight: 800;
+      background: var(--gold);
+      color: #241b0c;
+      font-weight: 850;
       text-decoration: none;
       cursor: pointer;
-      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      transition: transform .18s ease, filter .18s ease;
     }
 
-    .button:hover {
-      transform: translateY(-2px);
-      background: #24485b;
-      box-shadow: 0 9px 22px rgba(16, 35, 49, .15);
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .button.red {
+      border-color: #ef7770;
+      background: var(--red);
+      color: white;
     }
 
-    .button.light {
-      border-color: rgba(255,255,255,.55);
-      background: var(--paper);
-      color: var(--deep);
-    }
-
-    .button.light:hover { background: white; }
-
-    .button.outline {
+    .button.ghost {
       border-color: var(--line);
       background: transparent;
       color: var(--ink);
     }
 
-    .button.outline:hover { background: var(--paper-raised); }
+    .button.ghost:hover { background: var(--paper-raised); }
 
-    .theme-toggle,
-    .menu-toggle {
+    .theme-toggle, .menu-toggle {
       display: inline-grid;
       width: 40px;
       height: 40px;
@@ -185,68 +168,86 @@
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 9px;
-      background: var(--paper-raised);
+      background: var(--paper);
       color: var(--ink);
       cursor: pointer;
     }
 
-    .theme-toggle { font-size: 1.12rem; }
     .menu-toggle { display: none; }
+
+    .lights {
+      height: 14px;
+      background:
+        radial-gradient(circle at 12px 7px, #e34848 4px, transparent 4.5px),
+        radial-gradient(circle at 42px 7px, #65ba74 4px, transparent 4.5px),
+        radial-gradient(circle at 72px 7px, #f3cf69 4px, transparent 4.5px),
+        radial-gradient(circle at 102px 7px, #e9f2ee 4px, transparent 4.5px);
+      background-size: 120px 14px;
+      filter: drop-shadow(0 0 4px rgba(240,198,106,.55));
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle { to { opacity: .48; } }
 
     .hero {
       position: relative;
       overflow: hidden;
-      color: #f4fbfc;
+      color: #fff9ec;
       background:
-        radial-gradient(ellipse at 75% 32%, rgba(88, 194, 209, .28), transparent 32%),
-        linear-gradient(120deg, #102331, #183b4b 70%, #206073);
+        radial-gradient(ellipse at 80% 34%, rgba(48, 129, 78, .45), transparent 38%),
+        linear-gradient(125deg, #14221a, #223b27 66%, #4b2024);
     }
 
     .hero-inner {
       display: grid;
-      min-height: 600px;
+      min-height: 590px;
       grid-template-columns: 1.08fr .92fr;
       align-items: center;
-      gap: 45px;
-      padding-block: 70px;
+      gap: 44px;
+      padding-block: 65px;
     }
 
-    .hero .eyebrow { color: #b7eef4; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
 
     .hero h1 {
-      max-width: 700px;
-      margin: 0 0 20px;
-      font-size: clamp(3.5rem, 8vw, 6.7rem);
-      line-height: .9;
+      margin-bottom: 18px;
+      font-size: clamp(3.4rem, 8vw, 6.5rem);
+      line-height: .92;
       letter-spacing: -.075em;
-      text-shadow: 0 2px 0 #738e9b, 0 6px 0 #416071, 0 15px 34px rgba(0,0,0,.4);
+      text-shadow: 0 3px 0 #344b37, 0 11px 26px rgba(0,0,0,.4);
     }
 
-    .hero h1 span {
-      display: block;
-      color: #a7eaf0;
-      text-shadow: 0 2px 0 #3b8c9b, 0 6px 0 #205d70, 0 15px 34px rgba(0,0,0,.38);
-    }
+    .hero h1 span { display: block; color: #f0c66a; }
 
     .hero-copy {
-      max-width: 540px;
-      margin-bottom: 26px;
-      color: #c8dce2;
-      font-size: 1.06rem;
+      max-width: 550px;
+      margin-bottom: 25px;
+      color: #e1e8dc;
+      font-size: 1.05rem;
     }
 
     .actions { display: flex; flex-wrap: wrap; gap: 11px; }
 
     .hero-visual {
       position: relative;
-      min-height: 405px;
+      min-height: 390px;
       overflow: hidden;
-      border: 1px solid rgba(233, 250, 255, .24);
+      border: 1px solid rgba(255,255,255,.2);
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 30%, rgba(211, 245, 255, .25), transparent 27%),
-        linear-gradient(160deg, #2c6175, #1a3b4e 58%, #112734);
-      box-shadow: 0 25px 65px rgba(3, 18, 27, .3);
+        radial-gradient(circle at 50% 27%, rgba(242, 207, 123, .19), transparent 26%),
+        linear-gradient(160deg, #274a35, #182a20 60%, #321b20);
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
       transform-style: preserve-3d;
     }
 
@@ -255,219 +256,161 @@
       z-index: 2;
       top: 22px;
       left: 50%;
-      width: clamp(125px, 31%, 185px);
+      width: clamp(120px, 30%, 178px);
       aspect-ratio: 1;
-      border: 2px solid rgba(255,255,255,.48);
+      border: 2px solid rgba(255,255,255,.45);
       border-radius: 24%;
       object-fit: cover;
       transform: translateX(-50%) translateZ(30px);
-      box-shadow: 0 16px 38px rgba(0,0,0,.32);
+      box-shadow: 0 16px 38px rgba(0,0,0,.35);
     }
 
-    .peak {
+    .hill {
       position: absolute;
-      right: -7%;
+      right: -8%;
       bottom: 0;
-      left: -7%;
-      height: 55%;
-      background: linear-gradient(145deg, #f8fdff 0 8%, #a9c5cf 8.5% 20%, #385b68 20.5%);
-      clip-path: polygon(0 70%, 18% 28%, 31% 55%, 52% 0, 76% 57%, 88% 30%, 100% 69%, 100% 100%, 0 100%);
+      left: -8%;
+      height: 50%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(160deg, #f4f3e5 0 10%, #91b297 10.5% 22%, #27523a 22.5%);
+      transform: rotate(-4deg) scale(1.1);
     }
 
-    .peak.back {
-      bottom: 12%;
-      height: 43%;
-      opacity: .48;
-      transform: scaleX(-1);
+    .hill.back {
+      bottom: 10%;
+      height: 39%;
+      opacity: .55;
+      background: linear-gradient(160deg, #e9efe1 0 10%, #719678 10.5% 22%, #1d3929 22.5%);
+      transform: rotate(5deg) scale(1.1);
     }
 
-    .visual-caption {
+    .hero-caption {
       position: absolute;
       z-index: 3;
-      right: 15px;
-      bottom: 15px;
-      left: 15px;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
       padding: 11px 14px;
-      border: 1px solid rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.18);
       border-radius: 9px;
-      background: rgba(11, 29, 40, .78);
-      color: #d7e8eb;
+      background: rgba(16, 24, 18, .8);
+      color: #e3e8da;
       font-size: .85rem;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(9px);
     }
 
-    .hero-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 11px;
-      padding-bottom: 30px;
-    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0 0 25px; }
 
-    .hero-chip {
-      padding: 8px 12px;
-      border: 1px solid rgba(255,255,255,.19);
+    .chip {
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.2);
       border-radius: 30px;
-      color: #d6e8ed;
-      font-size: .8rem;
       background: rgba(255,255,255,.06);
+      color: #fff6dd;
+      font-size: .8rem;
     }
 
-    .section { padding-block: 76px; }
+    .section { padding-block: 73px; }
 
     .section-heading {
       display: flex;
       align-items: end;
       justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 27px;
+      gap: 22px;
+      margin-bottom: 25px;
     }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 10px;
-      color: var(--cyan);
-      font-size: .72rem;
-      font-weight: 900;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
 
     .section-heading h2, .staff-intro h2 {
-      margin-bottom: 4px;
-      font-size: clamp(2.15rem, 5vw, 3.65rem);
-      line-height: 1.02;
+      margin-bottom: 5px;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.03;
       letter-spacing: -.06em;
-      text-shadow: 0 2px 0 color-mix(in srgb, var(--line) 75%, transparent),
-                   0 8px 20px rgba(20,54,68,.1);
     }
 
-    .section-heading > p {
-      max-width: 460px;
-      margin-bottom: 4px;
-      color: var(--muted);
-    }
+    .section-heading > p { max-width: 450px; margin-bottom: 4px; color: var(--muted); }
 
-    .mode-grid, .feature-grid, .store-grid, .event-grid {
-      display: grid;
-      gap: 15px;
-    }
-
-    .mode-grid { grid-template-columns: repeat(3, 1fr); }
+    .grid { display: grid; gap: 14px; }
+    .modes { grid-template-columns: repeat(3, 1fr); }
 
     .card {
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--paper-raised);
-      box-shadow: 0 8px 25px rgba(23, 55, 70, .045);
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(13, 30, 18, .06);
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
     .card:hover {
-      border-color: #9cc8d2;
-      box-shadow: 0 14px 28px rgba(23, 55, 70, .09);
+      border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+      box-shadow: 0 15px 28px rgba(13, 30, 18, .12);
     }
 
-    .mode-card { padding: 24px; }
-
-    .icon-box {
-      display: grid;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 22px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--page) 75%, var(--paper-raised));
-      font-size: 1.4rem;
-    }
-
-    .mode-tag {
-      margin-bottom: 5px;
-      color: var(--cyan);
-      font-size: .7rem;
-      font-weight: 900;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .mode-card h3 { margin-bottom: 7px; font-size: 1.4rem; }
+    .mode-card { padding: 23px; }
+    .mode-icon { margin-bottom: 18px; font-size: 1.7rem; }
+    .mode-tag { color: var(--green); font-size: .7rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .mode-card h3 { margin: 4px 0 7px; font-size: 1.4rem; }
     .mode-card p { margin: 0; color: var(--muted); }
 
-    .feature-grid { grid-template-columns: repeat(3, 1fr); }
-    .feature-card { padding: 19px; }
-    .feature-icon { margin-bottom: 11px; font-size: 1.45rem; }
-    .feature-card h3 { margin-bottom: 5px; font-size: 1rem; }
+    .features { grid-template-columns: repeat(3, 1fr); }
+    .feature-card { padding: 18px; }
+    .feature-icon { margin-bottom: 9px; font-size: 1.5rem; }
+    .feature-card h3 { margin-bottom: 4px; font-size: 1rem; }
     .feature-card p { margin: 0; color: var(--muted); font-size: .88rem; }
 
     .kits {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
       align-items: center;
-      gap: 28px;
-      padding: 30px;
-      border: 1px solid #c8e0e5;
+      gap: 25px;
+      padding: 28px;
+      border: 1px solid color-mix(in srgb, var(--green) 35%, var(--line));
       border-radius: 16px;
-      background: linear-gradient(125deg, #e1f4f6, #f8fbfc 65%);
+      background: linear-gradient(125deg, color-mix(in srgb, var(--green) 13%, var(--paper)), var(--paper));
     }
 
-    .kits h2 { margin-bottom: 9px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
+    .kits h2 { margin-bottom: 8px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
     .kits p { margin: 0; color: var(--muted); }
 
-    .kit-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .kit-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kit-item { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper-raised); font-size: .9rem; }
+    .kit-item span { margin-right: 7px; color: var(--green); }
 
-    .kit-item {
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(255,255,255,.72);
-      font-size: .9rem;
-    }
+    .store-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
 
-    .kit-item span { margin-right: 7px; color: #14876c; }
-
-    .store-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-
-    .store-subtitle {
-      margin: 28px 0 15px;
-      color: var(--cyan);
-      font-size: .75rem;
+    .subheading {
+      margin: 27px 0 14px;
+      color: var(--green);
+      font-size: .76rem;
       font-weight: 900;
       letter-spacing: .14em;
       text-transform: uppercase;
       scroll-margin-top: 90px;
     }
 
-    .store-grid { grid-template-columns: repeat(3, 1fr); }
+    .store { grid-template-columns: repeat(3, 1fr); }
     .store-card { overflow: hidden; }
 
     .store-art {
       display: grid;
-      min-height: 112px;
+      min-height: 105px;
       place-items: center;
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(circle at 50% 15%, rgba(93, 185, 202, .17), transparent 55%),
-        color-mix(in srgb, var(--page) 80%, var(--paper-raised));
+        radial-gradient(circle at 50% 15%, rgba(240,198,106,.17), transparent 55%),
+        var(--paper-raised);
       font-size: 2.4rem;
     }
 
-    .store-info { padding: 17px; }
-    .store-info h3 { margin-bottom: 2px; font-size: 1.14rem; }
-    .price { margin-bottom: 13px; color: var(--cyan); font-weight: 900; }
+    .store-info { padding: 16px; }
+    .store-info h3 { margin-bottom: 2px; font-size: 1.12rem; }
+    .price { margin-bottom: 12px; color: var(--red); font-weight: 900; }
 
     .purchase { width: 100%; justify-content: space-between; }
 
-    .crate-preview {
+    .preview {
       display: block;
       width: 100%;
-      margin: 0 0 10px;
+      margin-bottom: 9px;
       padding: 8px 10px;
       border: 1px solid var(--line);
       border-radius: 7px;
@@ -476,82 +419,62 @@
       cursor: pointer;
     }
 
-    .crate-preview:hover { color: var(--ink); border-color: var(--cyan); }
-    .crate-opening .store-art span { animation: crate-pop .6s ease; }
+    .preview:hover { border-color: var(--gold); color: var(--ink); }
+    .crate-opening .store-art span { animation: pop .6s ease; }
 
-    @keyframes crate-pop {
+    @keyframes pop {
       0% { transform: scale(.75) rotate(-12deg); }
       55% { transform: scale(1.25) rotate(9deg); }
-      100% { transform: scale(1) rotate(0); }
+      100% { transform: scale(1); }
     }
 
     .fine-print { color: var(--muted); font-size: .82rem; }
 
-    .event-grid { grid-template-columns: repeat(2, 1fr); }
-    .event-card { padding: 23px; }
-
-    .event-label {
-      margin-bottom: 10px;
-      color: var(--cyan);
-      font-size: .72rem;
-      font-weight: 900;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .event-card h3 { margin-bottom: 8px; font-size: 1.4rem; }
+    .events { grid-template-columns: repeat(2, 1fr); }
+    .event-card { padding: 22px; }
+    .event-label { color: var(--red); font-size: .73rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .event-card h3 { margin: 8px 0; font-size: 1.4rem; }
     .event-card p { color: var(--muted); }
-    .event-date { margin: 13px 0; color: var(--muted); font-size: .87rem; }
+    .event-date { margin: 12px 0; color: var(--muted); font-size: .88rem; }
 
-    .connect-card { max-width: 720px; padding: 24px; }
+    .connect-card { max-width: 700px; padding: 23px; }
 
     .address-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 11px;
+      margin-top: 10px;
       padding: 12px;
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 8px;
       background: var(--page);
     }
 
-    .address-row code { overflow-wrap: anywhere; color: var(--cyan); font-size: .93rem; }
+    .address-row code { overflow-wrap: anywhere; color: var(--green); }
 
     #copy-ip {
-      margin-top: 13px;
+      margin-top: 12px;
       padding: 9px 13px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      background: var(--paper);
+      background: var(--paper-raised);
       cursor: pointer;
     }
 
-    #copy-status, #form-status {
-      min-height: 22px;
-      margin: 10px 0 0;
-      color: var(--cyan);
-      font-size: .85rem;
-    }
+    #copy-status, #form-status { min-height: 22px; margin: 9px 0 0; color: var(--green); font-size: .85rem; }
 
-    .staff-layout {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      align-items: start;
-      gap: 34px;
-    }
+    .staff-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: start; }
 
     .staff-form {
-      padding: 24px;
+      padding: 22px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--paper-raised);
-      box-shadow: 0 8px 25px rgba(23, 55, 70, .045);
+      background: var(--paper);
     }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .field { margin-bottom: 13px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
     .field.full { grid-column: 1 / -1; }
 
     label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 750; }
@@ -566,20 +489,12 @@
       color: var(--ink);
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56,170,189,.12);
-    }
-
+    input:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(50,115,75,.12); }
     textarea { min-height: 105px; resize: vertical; }
-    .note { color: var(--muted); font-size: .83rem; }
     #application-output { margin-top: 10px; }
     [hidden] { display: none !important; }
 
-    .discord-section {
-      padding-block: 30px 75px;
-      background: var(--deep);
-    }
+    .discord-section { padding-block: 28px 72px; background: var(--deep); }
 
     .discord-card {
       position: relative;
@@ -588,143 +503,83 @@
       grid-template-columns: 1.2fr .8fr;
       align-items: center;
       gap: 25px;
-      padding: 38px;
+      padding: 36px;
       overflow: hidden;
-      border: 1px solid rgba(207, 234, 255, .2);
-      border-radius: 21px;
+      border: 1px solid rgba(240,198,106,.35);
+      border-radius: 20px;
       background:
-        radial-gradient(circle at 83% 48%, rgba(101, 193, 221, .24), transparent 30%),
-        linear-gradient(120deg, #18374a, #1b3853 67%, #24325e);
-      color: white;
+        radial-gradient(circle at 84% 48%, rgba(217,75,75,.24), transparent 29%),
+        linear-gradient(120deg, #183d29, #1d3828 66%, #562329);
+      color: #fffaf0;
     }
 
     .discord-card::before {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(230,244,255,.55) 1px, transparent 1.5px);
-      background-size: 57px 53px;
-      opacity: .3;
+      background-image: radial-gradient(rgba(255,240,200,.55) 1px, transparent 1.5px);
+      background-size: 53px 49px;
+      opacity: .27;
       content: "";
       pointer-events: none;
     }
 
     .discord-copy, .discord-art { position: relative; z-index: 1; }
-    .discord-card .eyebrow { color: #bcebf0; }
+    .discord-card .eyebrow { color: var(--gold); }
 
     .discord-card h2 {
       max-width: 520px;
       margin-bottom: 8px;
-      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      font-size: clamp(2.7rem, 6vw, 4.5rem);
       line-height: .95;
       letter-spacing: -.06em;
-      text-shadow: 0 3px 0 rgba(0,0,0,.2);
     }
 
-    .discord-card h2 span { color: #afeaf0; }
-    .discord-card p { max-width: 450px; color: #cfdee8; }
+    .discord-card h2 span { color: #f0c66a; }
+    .discord-card p { max-width: 450px; color: #e2e8d9; }
 
     .discord-art {
       display: grid;
-      width: 150px;
-      height: 150px;
+      width: 145px;
+      height: 145px;
       justify-self: center;
       place-items: center;
-      border: 1px solid rgba(194, 231, 255, .48);
-      border-radius: 34px;
-      background: rgba(12, 31, 57, .48);
-      font-size: 4.5rem;
+      border: 1px solid rgba(240,198,106,.55);
+      border-radius: 32px;
+      background: rgba(19, 38, 27, .55);
+      font-size: 4.3rem;
       transform: rotate(8deg);
-      box-shadow: 0 14px 35px rgba(0,0,0,.18);
     }
 
-    .discord-art span { transform: rotate(-8deg); }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,.12);
-      background: #0b1722;
-      color: #e9f2f6;
-    }
+    footer { border-top: 1px solid var(--line); background: #0c1510; color: #f5f2e7; }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1.2fr;
-      gap: 25px;
-      padding-block: 34px;
+      gap: 23px;
+      padding-block: 32px;
     }
 
-    .footer-grid h3 { margin-bottom: 9px; font-size: .92rem; }
-    .footer-grid p, .footer-grid a, .footer-grid code { color: #b7c8d1; font-size: .84rem; }
+    .footer-grid h3 { margin-bottom: 8px; font-size: .92rem; }
+    .footer-grid p, .footer-grid a, .footer-grid code { color: #c2c9bc; font-size: .84rem; }
     .footer-grid a { display: block; margin: 4px 0; text-decoration: none; }
-    .footer-grid a:hover { color: white; }
+    .footer-grid a:hover { color: var(--gold); }
 
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 10px;
-      font-weight: 900;
-    }
-
+    .footer-brand { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; font-weight: 900; }
     .footer-brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
 
     .copyright {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding-block: 15px;
-      border-top: 1px solid rgba(255,255,255,.12);
-      color: #aab9c1;
+      padding-block: 14px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      color: #b6c0b3;
       font-size: .78rem;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
-    /* Dark theme surfaces */
-    html[data-theme="dark"] body {
-      background:
-        radial-gradient(ellipse at 86% 9%, rgba(58, 137, 161, .13), transparent 30%),
-        var(--page);
-    }
-
-    html[data-theme="dark"] .card,
-    html[data-theme="dark"] .staff-form {
-      background: linear-gradient(145deg, #172435, #101a27);
-    }
-
-    html[data-theme="dark"] .kits {
-      border-color: var(--line);
-      background: linear-gradient(125deg, #152536, #101a27 70%);
-    }
-
-    html[data-theme="dark"] .kit-item,
-    html[data-theme="dark"] .store-art {
-      background: #101a27;
-    }
-
-    html[data-theme="dark"] .crate-preview,
-    html[data-theme="dark"] #copy-ip {
-      background: #172435;
-      color: var(--ink);
-    }
-
-    html[data-theme="dark"] input,
-    html[data-theme="dark"] textarea,
-    html[data-theme="dark"] .address-row {
-      background: #0a121d;
-    }
-
-    html[data-theme="dark"] .section-heading h2,
-    html[data-theme="dark"] .staff-intro h2 {
-      text-shadow: 0 4px 20px rgba(0,0,0,.35);
-    }
-
-    /* Desktop custom cursor */
     .cursor-dot, .cursor-ring {
       display: none;
       position: fixed;
@@ -736,51 +591,41 @@
       transform: translate(-50%, -50%);
     }
 
-    .cursor-dot {
-      width: 7px;
-      height: 7px;
-      background: #fff;
-    }
+    .cursor-dot { width: 7px; height: 7px; background: #fff8df; }
 
     .cursor-ring {
       width: 34px;
       height: 34px;
-      border: 1px solid rgba(39, 139, 155, .85);
-      box-shadow: 0 0 17px rgba(56, 170, 189, .35);
-      transition: width .18s ease, height .18s ease, border-color .18s ease;
+      border: 1px solid rgba(240,198,106,.85);
+      box-shadow: 0 0 16px rgba(240,198,106,.3);
+      transition: width .18s ease, height .18s ease;
     }
 
     body.cursor-ready, body.cursor-ready a, body.cursor-ready button { cursor: none; }
     body.cursor-ready input, body.cursor-ready textarea { cursor: text; }
     body.cursor-ready .cursor-dot, body.cursor-ready .cursor-ring { display: block; }
+    body.cursor-ready.cursor-hovering .cursor-ring { width: 46px; height: 46px; }
 
-    body.cursor-ready.cursor-hovering .cursor-ring {
-      width: 47px;
-      height: 47px;
-      border-color: var(--cyan);
-    }
-
-    .card.tilt-enabled {
+    .tilt-enabled {
       transform-style: preserve-3d;
       transition: transform .18s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
-    .card.tilt-enabled:hover {
-      transform:
-        perspective(850px)
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg))
-        translateY(-3px);
+    .tilt-enabled:hover {
+      transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
     }
+
+    html[data-theme="light"] .kits { background: linear-gradient(125deg, #e7f2e5, #fffdf5 70%); }
+    html[data-theme="light"] .discord-section { background: #e4eee6; }
 
     @media (max-width: 900px) {
       .nav-links { gap: 10px; }
-      .nav-links a { font-size: .77rem; }
+      .nav-links a { font-size: .76rem; }
       .hero-inner { grid-template-columns: 1fr; min-height: 0; }
       .hero-visual { min-height: 350px; }
-      .mode-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .store-grid { grid-template-columns: repeat(2, 1fr); }
+      .modes { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .store { grid-template-columns: repeat(2, 1fr); }
       .kits, .staff-layout { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
     }
@@ -789,39 +634,30 @@
       .container { width: calc(100% - 28px); }
       .nav { min-height: 66px; flex-wrap: wrap; padding-block: 8px; }
       .brand { font-size: .88rem; }
-      .brand img { width: 38px; height: 38px; }
-      .menu-toggle { display: inline-grid; margin-left: auto; }
-      .nav-links {
-        display: none;
-        order: 5;
-        width: 100%;
-        align-items: stretch;
-        flex-direction: column;
-        gap: 0;
-        padding-bottom: 8px;
-      }
+      .brand img { width: 37px; height: 37px; }
+      .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
+      .nav-links { display: none; order: 6; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding-bottom: 8px; }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 8px 2px; font-size: .9rem; }
-      .nav > .button { min-height: 38px; padding-inline: 10px; font-size: .78rem; }
+      .nav > .button { min-height: 38px; padding-inline: 10px; font-size: .76rem; }
       .theme-toggle { width: 38px; height: 38px; }
-      .hero-inner { padding-block: 52px 25px; gap: 27px; }
-      .hero h1 { font-size: clamp(3.3rem, 17vw, 5rem); }
-      .hero-visual { min-height: 290px; }
-      .section { padding-block: 58px; }
+      .hero-inner { padding-block: 48px 24px; gap: 26px; }
+      .hero h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
+      .hero-visual { min-height: 285px; }
+      .section { padding-block: 56px; }
       .section-heading { align-items: flex-start; flex-direction: column; }
-      .feature-grid, .store-grid, .event-grid, .kit-list, .form-grid { grid-template-columns: 1fr; }
+      .features, .store, .events, .kit-list, .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .kits { padding: 21px; }
-      .discord-card { grid-template-columns: 1fr; padding: 27px; }
-      .discord-art { width: 100px; height: 100px; justify-self: start; font-size: 3rem; }
-      .staff-form { padding: 19px; }
+      .discord-card { grid-template-columns: 1fr; padding: 26px; }
+      .discord-art { width: 95px; height: 95px; justify-self: start; font-size: 3rem; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .copyright { flex-direction: column; }
     }
 
     @media (hover: none), (prefers-reduced-motion: reduce) {
       .cursor-dot, .cursor-ring { display: none !important; }
-      .card.tilt-enabled:hover { transform: translateY(-3px); }
+      .tilt-enabled:hover { transform: translateY(-3px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -843,6 +679,7 @@
   <div class="cursor-dot" aria-hidden="true"></div>
 
   <header>
+    <div class="lights" aria-hidden="true"></div>
     <nav class="container nav" aria-label="Main navigation">
       <a class="brand" href="#home">
         <img src="peaksmp-logo.png" alt="PeakSMP logo">
@@ -859,10 +696,8 @@
         <a href="#staff">Staff</a>
       </div>
 
-      <button class="theme-toggle" id="theme-toggle" type="button"
-              aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light and dark mode">☾</button>
-
-      <a class="button" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true" title="Toggle light and dark mode">☀</button>
+      <a class="button red" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Discord ↗</a>
     </nav>
   </header>
 
@@ -870,59 +705,43 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="reveal">
-          <span class="eyebrow">❄ Winter is better together</span>
-          <h1>Find your <span>Peak.</span></h1>
+          <span class="eyebrow">🎄 The holiday season is here</span>
+          <h1>Make this winter <span>legendary.</span></h1>
           <p class="hero-copy">
-            Fight in PvP, risk it all in Lifesteal, or build a home in Survival.
-            Pick your path and make your mark on PeakSMP.
+            Battle in PvP, risk your hearts in Lifesteal, or build a cozy home
+            in Survival. Your next adventure is waiting on PeakSMP.
           </p>
           <div class="actions">
-            <a class="button light" href="#connect">How to join ↓</a>
-            <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join the community ↗</a>
+            <a class="button" href="#connect">Join the server ↓</a>
+            <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
           </div>
         </div>
 
-        <div class="hero-visual reveal" role="img" aria-label="PeakSMP logo above a snowy mountain">
+        <div class="hero-visual reveal" role="img" aria-label="PeakSMP logo in a festive winter landscape">
           <img class="hero-logo" src="peaksmp-logo.png" alt="">
-          <div class="peak back"></div>
-          <div class="peak"></div>
-          <div class="visual-caption">Three game modes. One community. Your next story.</div>
+          <div class="hill back"></div>
+          <div class="hill"></div>
+          <div class="hero-caption">A little snow, a lot of adventure. Welcome to PeakSMP.</div>
         </div>
       </div>
 
-      <div class="container hero-bottom">
-        <span class="hero-chip">⚔️ PvP</span>
-        <span class="hero-chip">❤️ Lifesteal</span>
-        <span class="hero-chip">🏔️ Survival</span>
-        <span class="hero-chip">🎒 Free kits</span>
+      <div class="container hero-chips">
+        <span class="chip">⚔️ PvP</span>
+        <span class="chip">❤️ Lifesteal</span>
+        <span class="chip">🏔️ Survival</span>
+        <span class="chip">🎁 Holiday gifts</span>
       </div>
     </section>
 
     <section class="container section" id="modes">
       <div class="section-heading reveal">
         <div><span class="eyebrow">Choose your adventure</span><h2>Three ways to play.</h2></div>
-        <p>Want competition, high stakes, or a place to build? There’s a mode for you.</p>
+        <p>Want competition, high stakes, or a place to build? Find your favorite mode.</p>
       </div>
-
-      <div class="mode-grid">
-        <article class="card mode-card tilt-card reveal">
-          <div class="icon-box" aria-hidden="true">⚔️</div>
-          <div class="mode-tag">Combat · Competition</div>
-          <h3>PvP</h3>
-          <p>Sharpen your skills, challenge other players, and fight for the win.</p>
-        </article>
-        <article class="card mode-card tilt-card reveal">
-          <div class="icon-box" aria-hidden="true">❤️</div>
-          <div class="mode-tag">Risk · Reward</div>
-          <h3>Lifesteal</h3>
-          <p>Every battle matters. Protect your hearts, take calculated risks, and plan your next move.</p>
-        </article>
-        <article class="card mode-card tilt-card reveal">
-          <div class="icon-box" aria-hidden="true">🏔️</div>
-          <div class="mode-tag">Explore · Build</div>
-          <h3>Survival</h3>
-          <p>Gather resources, find a home, and build a world with your friends.</p>
-        </article>
+      <div class="grid modes">
+        <article class="card mode-card tilt-card reveal"><div class="mode-icon">⚔️</div><div class="mode-tag">Combat · Competition</div><h3>PvP</h3><p>Sharpen your skills, challenge other players, and fight for the win.</p></article>
+        <article class="card mode-card tilt-card reveal"><div class="mode-icon">❤️</div><div class="mode-tag">Risk · Reward</div><h3>Lifesteal</h3><p>Every battle matters. Protect your hearts, take risks, and plan your next move.</p></article>
+        <article class="card mode-card tilt-card reveal"><div class="mode-icon">🏔️</div><div class="mode-tag">Explore · Build</div><h3>Survival</h3><p>Gather resources, find a home, and build a world with your friends.</p></article>
       </div>
     </section>
 
@@ -931,8 +750,7 @@
         <div><span class="eyebrow">Custom features</span><h2>More ways to make your mark.</h2></div>
         <p>New ways to fight, earn, and make your mark, plus a few surprises when winter rolls in.</p>
       </div>
-
-      <div class="feature-grid">
+      <div class="grid features">
         <article class="card feature-card tilt-card reveal"><div class="feature-icon">🛡️</div><h3>Custom Armours</h3><p>Gear with special abilities.</p></article>
         <article class="card feature-card tilt-card reveal"><div class="feature-icon">🐾</div><h3>Custom Pets</h3><p>Companions with unique attack abilities.</p></article>
         <article class="card feature-card tilt-card reveal"><div class="feature-icon">🪙</div><h3>Custom Economy</h3><p>Earn, trade, and build up your balance.</p></article>
@@ -947,11 +765,7 @@
 
     <section class="container section" id="kits">
       <div class="kits reveal">
-        <div>
-          <span class="eyebrow">A helpful head start</span>
-          <h2>Free kits for players.</h2>
-          <p>Free kits are available in-game. Ask the community how to claim them and what’s available for your mode.</p>
-        </div>
+        <div><span class="eyebrow">A festive head start</span><h2>Free kits for players.</h2><p>Free kits are available in-game. Ask the community how to claim them and what’s available for your mode.</p></div>
         <div class="kit-list">
           <div class="kit-item"><span>✓</span> Free kits in-game</div>
           <div class="kit-item"><span>✓</span> Ask about kit commands</div>
@@ -966,14 +780,13 @@
         <div><span class="eyebrow">The PeakSMP Store</span><h2>The Summit Store.</h2></div>
         <p>Browse ranks and crate keys. Purchase buttons open the PeakSMP Discord.</p>
       </div>
-
       <div class="store-tabs">
-        <a class="button outline" href="#ranks">Rank Store ↓</a>
-        <a class="button outline" href="#keys">Crate Key Store ↓</a>
+        <a class="button ghost" href="#ranks">Rank Store ↓</a>
+        <a class="button ghost" href="#keys">Crate Key Store ↓</a>
       </div>
 
-      <h3 class="store-subtitle" id="ranks">— 01 / Network ranks · Prices in INR</h3>
-      <div class="store-grid">
+      <h3 class="subheading" id="ranks">— 01 / Network ranks · Prices in INR</h3>
+      <div class="grid store">
         <article class="card store-card tilt-card reveal"><div class="store-art">🛡️</div><div class="store-info"><h3>FrostBorn</h3><div class="price">₹749</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
         <article class="card store-card tilt-card reveal"><div class="store-art">❄️</div><div class="store-info"><h3>SnowFlake</h3><div class="price">₹599</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
         <article class="card store-card tilt-card reveal"><div class="store-art">💎</div><div class="store-info"><h3>Glacier</h3><div class="price">₹349</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
@@ -981,15 +794,14 @@
         <article class="card store-card tilt-card reveal"><div class="store-art">✨</div><div class="store-info"><h3>Aurora</h3><div class="price">₹149</div><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
       </div>
 
-      <h3 class="store-subtitle" id="keys">— 02 / The key vault</h3>
-      <p class="fine-print">Crate preview is a visual effect only; it does not show or award loot.</p>
-
-      <div class="store-grid">
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🔮 EPIC KEY</h3><div class="price">₹20 / Key</div><button class="crate-preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🎉 Mythic Key</h3><div class="price">₹30 / Key</div><button class="crate-preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🧸 Spawner Key</h3><div class="price">₹35 / Key</div><button class="crate-preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>📅 Legendary Key</h3><div class="price">₹40 / Key</div><button class="crate-preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
-        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>👑 PEAK KEY</h3><div class="price">₹50 / Key</div><button class="crate-preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+      <h3 class="subheading" id="keys">— 02 / The key vault</h3>
+      <p class="fine-print">Crate previews are visual effects only; they do not show or award loot.</p>
+      <div class="grid store">
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🔮 EPIC KEY</h3><div class="price">₹20 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🎉 Mythic Key</h3><div class="price">₹30 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>🧸 Spawner Key</h3><div class="price">₹35 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>📅 Legendary Key</h3><div class="price">₹40 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
+        <article class="card store-card crate-card tilt-card reveal"><div class="store-art"><span>🧰</span></div><div class="store-info"><h3>👑 PEAK KEY</h3><div class="price">₹50 / Key</div><button class="preview" type="button">Preview crate opening</button><a class="button purchase" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Purchase <span>↗</span></a></div></article>
       </div>
     </section>
 
@@ -998,38 +810,35 @@
         <div><span class="eyebrow">Community calendar</span><h2>Server events.</h2></div>
         <p>Event schedules and sign-ups are shared in Discord.</p>
       </div>
-
-      <div class="event-grid">
+      <div class="grid events">
         <article class="card event-card tilt-card reveal">
           <div class="event-label">🎄 Current events</div>
           <h3>Christmas Event</h3>
           <p>Santa brings gifts every hour during the Christmas event. Check Discord for how to take part.</p>
           <div class="event-date">📅 Date &amp; time: Not announced</div>
-          <a class="button outline" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Event on Discord ↗</a>
+          <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Event on Discord ↗</a>
         </article>
-
         <article class="card event-card tilt-card reveal">
           <div class="event-label">Upcoming events</div>
           <h3>Next event to be announced</h3>
           <p>Follow announcements for the next community gathering.</p>
           <div class="event-date">📅 Date &amp; time: Not announced</div>
-          <a class="button outline" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Event on Discord ↗</a>
+          <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Event on Discord ↗</a>
         </article>
       </div>
     </section>
 
     <section class="container section" id="connect">
       <div class="section-heading reveal">
-        <div><span class="eyebrow">Join the server</span><h2>See you at the summit.</h2></div>
+        <div><span class="eyebrow">Join the server</span><h2>Your adventure starts here.</h2></div>
         <p>Java and Bedrock use the same IP. The Bedrock port is coming soon.</p>
       </div>
-
       <article class="card connect-card tilt-card reveal">
-        <h3>Server address</h3>
+        <h3>Connect to PeakSMP</h3>
         <div class="address-row"><span>Java IP</span><code>play.peaksmp.lol</code></div>
         <div class="address-row"><span>Bedrock IP</span><code>play.peaksmp.lol</code></div>
         <div class="address-row"><span>Bedrock port</span><strong>Soon</strong></div>
-        <button id="copy-ip" type="button">Copy Java / Bedrock IP</button>
+        <button id="copy-ip" type="button">Copy server IP</button>
         <p id="copy-status" aria-live="polite"></p>
       </article>
     </section>
@@ -1045,33 +854,17 @@
 
         <form class="staff-form reveal" id="staff-form">
           <div class="form-grid">
-            <div class="field">
-              <label for="player-name">Minecraft username</label>
-              <input id="player-name" name="playerName" required maxlength="32" placeholder="Your in-game name">
-            </div>
-            <div class="field">
-              <label for="discord-name">Discord username</label>
-              <input id="discord-name" name="discordName" required maxlength="50" placeholder="Your Discord username">
-            </div>
-            <div class="field">
-              <label for="age">Age</label>
-              <input id="age" name="age" type="number" min="13" max="99" required placeholder="Your age">
-            </div>
-            <div class="field">
-              <label for="role">Role you want</label>
-              <input id="role" name="role" required maxlength="60" placeholder="For example: Helper">
-            </div>
-            <div class="field full">
-              <label for="reason">Why would you be a good fit?</label>
-              <textarea id="reason" name="reason" required minlength="20" maxlength="1000" placeholder="Tell us how you would help players and the community."></textarea>
-            </div>
+            <div class="field"><label for="player-name">Minecraft username</label><input id="player-name" name="playerName" required maxlength="32" placeholder="Your in-game name"></div>
+            <div class="field"><label for="discord-name">Discord username</label><input id="discord-name" name="discordName" required maxlength="50" placeholder="Your Discord username"></div>
+            <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="13" max="99" required placeholder="Your age"></div>
+            <div class="field"><label for="role">Role you want</label><input id="role" name="role" required maxlength="60" placeholder="For example: Helper"></div>
+            <div class="field full"><label for="reason">Why would you be a good fit?</label><textarea id="reason" name="reason" required minlength="20" maxlength="1000" placeholder="Tell us how you would help players and the community."></textarea></div>
           </div>
-
-          <button class="button" type="submit">Prepare application</button>
+          <button class="button red" type="submit">Prepare application</button>
           <p class="note">Copy the prepared message and paste it into the correct Discord channel.</p>
           <p id="form-status" role="status" aria-live="polite"></p>
           <textarea id="application-output" aria-label="Prepared application to copy manually" readonly hidden></textarea>
-          <a class="button outline" id="discord-application-link" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer" hidden>Open Discord to send it ↗</a>
+          <a class="button ghost" id="discord-application-link" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer" hidden>Open Discord to send it ↗</a>
         </form>
       </div>
     </section>
@@ -1083,7 +876,7 @@
             <span class="eyebrow">The PeakSMP community</span>
             <h2>Meet you on <span>Discord.</span></h2>
             <p>Find teammates, keep up with server news, and get help from the community.</p>
-            <a class="button light" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+            <a class="button" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
           </div>
           <div class="discord-art" aria-hidden="true"><span>🎮</span></div>
         </div>
@@ -1097,25 +890,10 @@
         <div class="footer-brand"><img src="peaksmp-logo.png" alt=""> PEAKSMP</div>
         <p>PvP, Survival, and Lifesteal. See you at the summit.</p>
       </div>
-      <div>
-        <h3>Explore</h3>
-        <a href="#modes">Game Modes</a>
-        <a href="#features">Features</a>
-        <a href="#events">Events</a>
-      </div>
-      <div>
-        <h3>Community</h3>
-        <a href="#ranks">Ranks</a>
-        <a href="#keys">Crate Keys</a>
-        <a href="#discord">Discord ↗</a>
-      </div>
-      <div>
-        <h3>Java Server IP</h3>
-        <code>play.peaksmp.lol</code>
-        <p>Bedrock IP: same · Port: Soon</p>
-      </div>
+      <div><h3>Explore</h3><a href="#modes">Game Modes</a><a href="#features">Features</a><a href="#events">Events</a></div>
+      <div><h3>Community</h3><a href="#ranks">Ranks</a><a href="#keys">Crate Keys</a><a href="#discord">Discord ↗</a></div>
+      <div><h3>Java Server IP</h3><code>play.peaksmp.lol</code><p>Bedrock IP: same · Port: Soon</p></div>
     </div>
-
     <div class="container copyright">
       <span>© 2026 PeakSMP. All rights reserved.</span>
       <span>Not affiliated with Mojang or Microsoft.</span>
@@ -1125,42 +903,30 @@
   <script>
     const SERVER_IP = "play.peaksmp.lol";
     const THEME_KEY = "peaksmp-theme";
-
     const themeButton = document.getElementById("theme-toggle");
 
-    function setTheme(theme) {
-      if (theme === "dark") {
-        document.documentElement.dataset.theme = "dark";
-      } else {
-        delete document.documentElement.dataset.theme;
-      }
-
-      const isDark = theme === "dark";
-      themeButton.textContent = isDark ? "☀" : "☾";
-      themeButton.setAttribute("aria-pressed", String(isDark));
-      themeButton.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-      );
-
-      try {
-        localStorage.setItem(THEME_KEY, theme);
-      } catch {
-        // The selected theme still works for this page view if storage is unavailable.
+    function applyTheme(theme, save = true) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeButton.textContent = dark ? "☀" : "☾";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      if (save) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch { /* Theme still changes for this visit. */ }
       }
     }
 
-    let initialTheme = "light";
     try {
-      if (localStorage.getItem(THEME_KEY) === "dark") initialTheme = "dark";
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme, false);
+      else applyTheme("dark", false);
     } catch {
-      initialTheme = "light";
+      applyTheme("dark", false);
     }
-    setTheme(initialTheme);
 
     themeButton.addEventListener("click", () => {
-      const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      setTheme(currentTheme === "dark" ? "light" : "dark");
+      const current = document.documentElement.dataset.theme;
+      applyTheme(current === "dark" ? "light" : "dark");
     });
 
     const menuButton = document.getElementById("menu-toggle");
@@ -1189,13 +955,12 @@
 
     if (!reducedMotion) {
       const snow = document.getElementById("snow");
-
-      for (let i = 0; i < 32; i += 1) {
+      for (let i = 0; i < 30; i += 1) {
         const flake = document.createElement("span");
         flake.className = "flake";
         flake.textContent = "❄";
         flake.style.left = `${Math.random() * 100}%`;
-        flake.style.opacity = `${0.2 + Math.random() * 0.5}`;
+        flake.style.opacity = `${0.2 + Math.random() * 0.55}`;
         flake.style.fontSize = `${8 + Math.random() * 12}px`;
         flake.style.animationDuration = `${10 + Math.random() * 16}s`;
         flake.style.animationDelay = `${Math.random() * -24}s`;
@@ -1204,7 +969,6 @@
     }
 
     const revealItems = document.querySelectorAll(".reveal");
-
     if ("IntersectionObserver" in window && !reducedMotion) {
       const observer = new IntersectionObserver((entries, currentObserver) => {
         entries.forEach((entry) => {
@@ -1214,7 +978,6 @@
           }
         });
       }, { threshold: 0.12 });
-
       revealItems.forEach((item) => observer.observe(item));
     } else {
       revealItems.forEach((item) => item.classList.add("visible"));
@@ -1223,47 +986,40 @@
     if (canUseEffects) {
       const ring = document.querySelector(".cursor-ring");
       const dot = document.querySelector(".cursor-dot");
-      let mouseX = -100;
-      let mouseY = -100;
-      let ringX = mouseX;
-      let ringY = mouseY;
-
+      let x = -100, y = -100, ringX = x, ringY = y;
       document.body.classList.add("cursor-ready");
 
       window.addEventListener("pointermove", (event) => {
         if (event.pointerType !== "mouse") return;
-        mouseX = event.clientX;
-        mouseY = event.clientY;
-        dot.style.left = `${mouseX}px`;
-        dot.style.top = `${mouseY}px`;
+        x = event.clientX;
+        y = event.clientY;
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
       });
 
-      function animateCursor() {
-        ringX += (mouseX - ringX) * 0.18;
-        ringY += (mouseY - ringY) * 0.18;
+      function moveRing() {
+        ringX += (x - ringX) * .18;
+        ringY += (y - ringY) * .18;
         ring.style.left = `${ringX}px`;
         ring.style.top = `${ringY}px`;
-        requestAnimationFrame(animateCursor);
+        requestAnimationFrame(moveRing);
       }
+      moveRing();
 
-      animateCursor();
-
-      document.querySelectorAll("a, button, summary").forEach((element) => {
+      document.querySelectorAll("a, button").forEach((element) => {
         element.addEventListener("pointerenter", () => document.body.classList.add("cursor-hovering"));
         element.addEventListener("pointerleave", () => document.body.classList.remove("cursor-hovering"));
       });
 
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.classList.add("tilt-enabled");
-
         card.addEventListener("pointermove", (event) => {
-          const bounds = card.getBoundingClientRect();
-          const x = (event.clientX - bounds.left) / bounds.width;
-          const y = (event.clientY - bounds.top) / bounds.height;
-          card.style.setProperty("--tilt-y", `${(x - 0.5) * 5}deg`);
-          card.style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
+          const box = card.getBoundingClientRect();
+          const px = (event.clientX - box.left) / box.width;
+          const py = (event.clientY - box.top) / box.height;
+          card.style.setProperty("--tilt-y", `${(px - .5) * 5}deg`);
+          card.style.setProperty("--tilt-x", `${(.5 - py) * 5}deg`);
         });
-
         card.addEventListener("pointerleave", () => {
           card.style.setProperty("--tilt-x", "0deg");
           card.style.setProperty("--tilt-y", "0deg");
@@ -1273,7 +1029,6 @@
 
     document.getElementById("copy-ip").addEventListener("click", async () => {
       const status = document.getElementById("copy-status");
-
       try {
         await navigator.clipboard.writeText(SERVER_IP);
         status.textContent = "Server IP copied!";
@@ -1282,14 +1037,13 @@
       }
     });
 
-    document.querySelectorAll(".crate-preview").forEach((button) => {
+    document.querySelectorAll(".preview").forEach((button) => {
       button.addEventListener("click", () => {
         const card = button.closest(".crate-card");
         card.classList.remove("crate-opening");
         void card.offsetWidth;
         card.classList.add("crate-opening");
         button.textContent = "Preview only — no loot awarded";
-
         window.setTimeout(() => {
           card.classList.remove("crate-opening");
           button.textContent = "Preview crate opening";
@@ -1299,7 +1053,6 @@
 
     document.getElementById("staff-form").addEventListener("submit", async (event) => {
       event.preventDefault();
-
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
 
@@ -1318,7 +1071,6 @@
 
       const output = document.getElementById("application-output");
       const status = document.getElementById("form-status");
-
       output.hidden = false;
       output.value = application;
       document.getElementById("discord-application-link").hidden = false;

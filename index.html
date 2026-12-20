@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101812">
   <meta name="description" content="Join PeakSMP for PvP, Lifesteal, Survival, holiday events, and more.">
-  <title>PeakSMP — Holiday Season</title>
+  <title>PeakSMP — Minecraft Server</title>
 
   <style>
     :root {
@@ -67,12 +67,134 @@
       mask-image: linear-gradient(to bottom, black, transparent 78%);
     }
 
+    body.intro-active { overflow: hidden; }
+
+    .intro-screen {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(35,91,117,.48), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(35,112,86,.38), transparent 54%),
+        #071018;
+      isolation: isolate;
+      animation: intro-screen-exit .75s ease 2.15s forwards;
+    }
+
+    .intro-screen::before {
+      position: absolute;
+      inset: -35%;
+      background:
+        repeating-radial-gradient(ellipse at center, transparent 0 49px, rgba(110,190,224,.08) 50px 51px, transparent 52px 83px),
+        radial-gradient(ellipse at center, rgba(88,174,207,.14), transparent 57%);
+      content: "";
+      animation: intro-aura 2.4s ease-out both;
+    }
+
+    .intro-screen::after {
+      position: absolute;
+      width: min(78vw, 820px);
+      aspect-ratio: 1.9;
+      border: 1px solid rgba(133,205,234,.42);
+      border-radius: 50%;
+      box-shadow: 0 0 55px rgba(67,160,197,.16), inset 0 0 55px rgba(67,160,197,.12);
+      content: "";
+      transform: perspective(900px) rotateX(68deg) scale(.2);
+      animation: intro-ring 2s cubic-bezier(.16,.84,.28,1) both;
+    }
+
+    .intro-title-stage {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    .intro-title {
+      position: relative;
+      display: block;
+      max-width: 100%;
+      color: #f5f8ff;
+      font-size: clamp(2rem, 9vw, 8rem);
+      font-weight: 1000;
+      letter-spacing: .035em;
+      line-height: 1;
+      text-align: center;
+      text-shadow:
+        0 1px 0 #bac9e8,
+        0 2px 0 #869bc7,
+        0 3px 0 #5c74a8,
+        0 4px 0 #3b558d,
+        0 5px 0 #263d6d,
+        0 18px 45px rgba(0,0,0,.7),
+        0 0 52px rgba(112,190,231,.42);
+      transform-style: preserve-3d;
+      white-space: nowrap;
+      animation: intro-title-emerge 1.8s cubic-bezier(.16,.84,.28,1.08) both;
+    }
+
+    .intro-title::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      color: #254879;
+      content: attr(data-text);
+      transform: translate3d(12px, 20px, -42px);
+      -webkit-text-stroke: 1px rgba(141,198,236,.55);
+    }
+
+    @keyframes intro-title-emerge {
+      0% {
+        opacity: 0;
+        filter: blur(18px);
+        transform: rotateX(35deg) translateZ(-850px) scale(.2);
+      }
+      55% {
+        opacity: 1;
+        filter: blur(0);
+        transform: rotateX(-5deg) translateZ(110px) scale(1.06);
+      }
+      78% { transform: rotateX(2deg) translateZ(-12px) scale(.99); }
+      100% { transform: rotateX(0) translateZ(0) scale(1); }
+    }
+
+    @keyframes intro-ring {
+      0% { opacity: 0; transform: perspective(900px) rotateX(68deg) scale(.2); }
+      35% { opacity: .8; }
+      100% { opacity: .3; transform: perspective(900px) rotateX(68deg) scale(1.35); }
+    }
+
+    @keyframes intro-aura {
+      from { opacity: .15; transform: scale(.75) rotate(-8deg); }
+      to { opacity: 1; transform: scale(1.08) rotate(0); }
+    }
+
+    @keyframes intro-screen-exit {
+      to { opacity: 0; visibility: hidden; }
+    }
+
     a { color: inherit; }
     button, input, textarea { font: inherit; }
 
     .container {
       width: min(var(--max), calc(100% - 40px));
       margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     main, footer { position: relative; z-index: 2; }
@@ -358,69 +480,6 @@
     }
 
     h1, h2, h3, p { margin-top: 0; }
-
-    .hero h1 {
-      margin-bottom: 18px;
-      font-size: clamp(3.4rem, 8vw, 6.5rem);
-      line-height: .92;
-      letter-spacing: -.075em;
-      perspective: 900px;
-      transform-style: preserve-3d;
-    }
-
-    .hero h1 .hero-title {
-      position: relative;
-      display: block;
-      width: max-content;
-      max-width: 100%;
-      color: #fff9ec;
-      text-shadow:
-        0 1px 0 #c6c4ac,
-        0 2px 0 #9c9b88,
-        0 3px 0 #747565,
-        0 4px 0 #55594b,
-        0 5px 0 #394536,
-        0 12px 24px rgba(0,0,0,.5);
-      transform-style: preserve-3d;
-      animation: hero-title-emerge .95s cubic-bezier(.16,.84,.28,1.18) both;
-    }
-
-    .hero h1 .hero-title::before {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      color: #376445;
-      content: attr(data-text);
-      transform: translate3d(9px, 12px, -24px);
-      -webkit-text-stroke: 1px rgba(151,205,158,.55);
-    }
-
-    .hero h1 .hero-title-accent {
-      color: var(--gold);
-      text-shadow:
-        0 1px 0 #db9d3e,
-        0 2px 0 #bd7d2c,
-        0 3px 0 #9a5d25,
-        0 4px 0 #76421f,
-        0 5px 0 #59331b,
-        0 12px 24px rgba(0,0,0,.5);
-      animation-delay: .14s;
-    }
-
-    .hero h1 .hero-title-accent::before { color: #a45b28; }
-
-    @keyframes hero-title-emerge {
-      from {
-        opacity: 0;
-        transform: rotateX(48deg) translate3d(0, 34px, -150px) scale(.78);
-        filter: blur(7px);
-      }
-      to {
-        opacity: 1;
-        transform: rotateX(0) translate3d(0, 0, 0) scale(1);
-        filter: blur(0);
-      }
-    }
 
     .hero-copy {
       max-width: 550px;
@@ -909,7 +968,6 @@
       .nav > .button { min-height: 38px; padding-inline: 10px; font-size: .76rem; }
       .theme-toggle { width: 38px; height: 38px; }
       .hero-inner { padding-block: 48px 24px; gap: 26px; }
-      .hero h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
       .hero-visual { min-height: 285px; }
       .section { padding-block: 56px; }
       .section-heading { align-items: flex-start; flex-direction: column; }
@@ -936,6 +994,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
+      .intro-screen { display: none; }
       .flake { display: none; }
       .reveal { opacity: 1; transform: none; }
     }
@@ -943,6 +1002,11 @@
 </head>
 
 <body>
+  <div class="intro-screen" id="intro-screen" aria-hidden="true">
+    <div class="intro-title-stage">
+      <span class="intro-title" data-text="PEAKSMP WEB">PEAKSMP WEB</span>
+    </div>
+  </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
@@ -996,7 +1060,7 @@
       <div class="container hero-inner">
         <div class="reveal">
           <span class="eyebrow">🏔️ Welcome to PeakSMP</span>
-          <h1 aria-label="PeakSMP Web"><span class="hero-title" data-text="PEAKSMP">PEAKSMP</span><span class="hero-title hero-title-accent" data-text="WEB">WEB</span></h1>
+          <h1 class="visually-hidden">PeakSMP Minecraft Server</h1>
           <p class="hero-copy">
             Battle in PvP, risk your hearts in Lifesteal, or build a cozy home
             in Survival. Your next adventure is waiting on PeakSMP.
@@ -1204,6 +1268,27 @@
   <button class="scroll-top" id="scroll-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
   <script>
+    const introScreen = document.getElementById("intro-screen");
+    const introContent = [...document.body.children]
+      .filter((element) => element !== introScreen)
+      .map((element) => [element, element.inert]);
+    const finishIntro = () => {
+      document.body.classList.remove("intro-active");
+      introContent.forEach(([element, wasInert]) => { element.inert = wasInert; });
+      introScreen.remove();
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishIntro();
+    } else {
+      document.body.classList.add("intro-active");
+      introContent.forEach(([element]) => { element.inert = true; });
+      introScreen.addEventListener("animationend", (event) => {
+        if (event.animationName === "intro-screen-exit") finishIntro();
+      });
+      window.setTimeout(finishIntro, 3300);
+    }
+
     const SERVER_IP = "play.peaksmp.lol";
     const THEME_KEY = "peaksmp-theme";
     const themeButton = document.getElementById("theme-toggle");

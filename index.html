@@ -3,38 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101812">
+  <meta name="theme-color" content="#080808">
   <meta name="description" content="Join PeakSMP for PvP, Lifesteal, Survival, holiday events, and more.">
   <title>PeakSMP — Minecraft Server</title>
 
   <style>
     :root {
       color-scheme: dark;
-      --page: #101812;
-      --paper: #17231a;
-      --raised: #1d2b20;
-      --ink: #f7f4e9;
-      --muted: #c1c6b7;
-      --line: #394a38;
+      --page: #080808;
+      --paper: #121212;
+      --raised: #1d1d1d;
+      --ink: #f5f5f5;
+      --muted: #bdbdbd;
+      --line: #383838;
       --red: #d94b4b;
       --green: #32734b;
       --gold: #f0c66a;
-      --deep: #111a14;
+      --deep: #0c0c0c;
+      --hero-bg: #080808;
+      --hero-ink: #fafafa;
+      --hero-muted: #d0d0d0;
+      --hero-panel: rgba(15,15,15,.72);
+      --holiday-grid: rgba(255,255,255,.035);
+      --footer-text: #bdbdbd;
+      --hero-red-glow: rgba(217,75,75,.12);
+      --hero-green-glow: rgba(50,115,75,.2);
+      --snow-color: rgba(255,255,255,.72);
+      --intro-bg: #050505;
+      --intro-title: #fff;
+      --intro-extrude: #16452b;
       --max: 1120px;
     }
 
     html[data-theme="light"] {
       color-scheme: light;
-      --page: #f4f3e9;
-      --paper: #fffdf5;
-      --raised: #ffffff;
-      --ink: #202a20;
-      --muted: #596657;
-      --line: #d8ddce;
+      --page: #fff;
+      --paper: #fff;
+      --raised: #f3f3f3;
+      --ink: #111;
+      --muted: #4c4c4c;
+      --line: #dedede;
       --red: #a92f38;
       --green: #286343;
       --gold: #9c7016;
-      --deep: #16271c;
+      --deep: #f2f2f2;
+      --hero-bg: #fff;
+      --hero-ink: #111;
+      --hero-muted: #333;
+      --hero-panel: rgba(255,255,255,.82);
+      --holiday-grid: rgba(0,0,0,.045);
+      --footer-text: #4c4c4c;
+      --hero-red-glow: rgba(169,47,56,.08);
+      --hero-green-glow: rgba(40,99,67,.1);
+      --snow-color: rgba(0,0,0,.38);
+      --intro-bg: #fff;
+      --intro-title: #101010;
+      --intro-extrude: #286343;
     }
 
     * { box-sizing: border-box; }
@@ -47,9 +71,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at 10% 5%, rgba(50, 115, 75, .14), transparent 32%),
-        var(--page);
+      background: var(--page);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
@@ -59,8 +81,8 @@
       z-index: 0;
       inset: 0;
       background-image:
-        linear-gradient(rgba(240,198,106,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(240,198,106,.035) 1px, transparent 1px);
+        linear-gradient(var(--holiday-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--holiday-grid) 1px, transparent 1px);
       background-size: 46px 46px;
       content: "";
       pointer-events: none;
@@ -80,7 +102,7 @@
         radial-gradient(ellipse at 18% 20%, rgba(217,75,75,.2), transparent 34%),
         radial-gradient(ellipse at 50% 48%, rgba(50,115,75,.44), transparent 42%),
         radial-gradient(ellipse at 82% 100%, rgba(240,198,106,.17), transparent 48%),
-        #07130d;
+        var(--intro-bg);
       isolation: isolate;
       animation: intro-screen-exit .8s cubic-bezier(.7,0,.84,0) 3.15s forwards;
     }
@@ -165,23 +187,21 @@
       position: relative;
       display: block;
       max-width: 100%;
-      color: #fffdf0;
-      font-size: clamp(2rem, 9.5vw, 8.5rem);
+      color: var(--intro-title);
+      font-size: clamp(1.8rem, 8.5vw, 7.5rem);
       font-weight: 1000;
       letter-spacing: .045em;
       line-height: 1;
       text-align: center;
       text-shadow:
-        0 1px 0 #f7f2d9,
-        0 2px 0 #e1ddb8,
-        0 3px 0 #afc8a9,
-        0 4px 0 #779d76,
-        0 5px 0 #4e8058,
-        0 6px 0 #326640,
-        0 7px 0 #245336,
-        0 8px 0 #19432c,
-        0 9px 0 #113521,
-        0 12px 0 #092617,
+        0 1px 0 color-mix(in srgb, var(--intro-title) 72%, var(--gold)),
+        0 2px 0 color-mix(in srgb, var(--intro-title) 48%, var(--green)),
+        0 3px 0 #4e8058,
+        0 4px 0 #326640,
+        0 5px 0 #245336,
+        0 6px 0 #19432c,
+        0 7px 0 #113521,
+        0 9px 0 #092617,
         0 22px 38px rgba(0,0,0,.78),
         0 0 72px rgba(240,198,106,.42);
       transform-style: preserve-3d;
@@ -191,39 +211,42 @@
 
     .intro-title-word { display: inline-block; }
 
-    .intro-title-peak {
-      color: #fffdf0;
-      text-shadow:
-        0 1px 0 #fff8df,
-        0 4px 0 #82a77f,
-        0 8px 0 #316743,
-        0 12px 0 #16452b,
-        0 16px 18px rgba(0,0,0,.65);
+    .intro-title-merry {
+      margin-right: .18em;
+      color: var(--red);
+      text-shadow: 0 4px 0 #76212a, 0 9px 0 #4e171e, 0 16px 18px rgba(0,0,0,.65);
     }
 
-    .intro-title-web {
+    .intro-title-brand {
       padding-inline: .035em;
-      background: linear-gradient(180deg, #fff4d6 0%, #f0c66a 20%, #df4946 27%, #b82e36 72%, #791d2a 100%);
-      background-clip: text;
-      color: #d94b4b;
-      filter: drop-shadow(0 0 12px rgba(217,75,75,.44));
-      text-shadow: 0 5px 0 rgba(112,35,27,.56), 0 12px 18px rgba(0,0,0,.62);
-      -webkit-text-stroke: 1px rgba(240,198,106,.72);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--intro-title);
+      text-shadow: 0 4px 0 var(--intro-extrude), 0 9px 0 color-mix(in srgb, var(--intro-extrude) 75%, #000), 0 16px 18px rgba(0,0,0,.65);
+    }
+
+    .intro-subtitle {
+      display: block;
+      margin-top: 24px;
+      color: var(--intro-title);
+      font-size: clamp(.62rem, 1.6vw, .95rem);
+      font-weight: 850;
+      letter-spacing: .3em;
+      opacity: 0;
+      text-align: center;
+      text-shadow: 0 0 18px rgba(240,198,106,.55);
+      animation: intro-subtitle-arrive .8s ease-out 1.15s forwards;
     }
 
     .intro-title::before {
       position: absolute;
       z-index: -1;
       inset: 0;
-      color: #1b4d2e;
+      color: var(--intro-extrude);
       content: attr(data-text);
       text-shadow:
-        0 2px 0 #153f27,
-        0 5px 0 #10351f,
-        0 9px 0 #0b2918,
-        0 14px 0 #061a10;
+        0 2px 0 color-mix(in srgb, var(--intro-extrude) 82%, #000),
+        0 5px 0 color-mix(in srgb, var(--intro-extrude) 68%, #000),
+        0 9px 0 color-mix(in srgb, var(--intro-extrude) 52%, #000),
+        0 14px 0 color-mix(in srgb, var(--intro-extrude) 36%, #000);
       transform: translate3d(16px, 24px, -56px);
       -webkit-text-stroke: 1px rgba(240,198,106,.72);
     }
@@ -262,6 +285,11 @@
     @keyframes intro-title-sheen {
       20% { opacity: .9; }
       100% { opacity: 0; background-position: -80% 0; }
+    }
+
+    @keyframes intro-subtitle-arrive {
+      from { opacity: 0; transform: translateY(12px); letter-spacing: .48em; }
+      to { opacity: .88; transform: translateY(0); letter-spacing: .3em; }
     }
 
     @keyframes intro-ring-open {
@@ -445,7 +473,7 @@
     .flake {
       position: absolute;
       top: -14px;
-      color: rgba(255, 255, 255, .68);
+      color: var(--snow-color);
       animation: snowfall linear infinite;
     }
 
@@ -507,7 +535,7 @@
       border: 1px solid var(--gold);
       border-radius: 8px;
       background: var(--gold);
-      color: #241b0c;
+      color: #111;
       font-weight: 850;
       text-decoration: none;
       cursor: pointer;
@@ -562,11 +590,11 @@
     .hero {
       position: relative;
       overflow: hidden;
-      color: #fff9ec;
+      color: var(--hero-ink);
       background:
-        radial-gradient(ellipse at 80% 34%, rgba(48, 129, 78, .52), transparent 38%),
-        radial-gradient(ellipse at 14% 82%, rgba(217,75,75,.2), transparent 36%),
-        linear-gradient(125deg, #14221a, #223b27 66%, #4b2024);
+        radial-gradient(ellipse at 80% 34%, var(--hero-green-glow), transparent 38%),
+        radial-gradient(ellipse at 14% 82%, var(--hero-red-glow), transparent 36%),
+        linear-gradient(125deg, var(--hero-bg), color-mix(in srgb, var(--hero-bg) 92%, var(--green)) 66%, var(--hero-bg));
     }
 
     .hero-inner {
@@ -593,7 +621,7 @@
     .hero-copy {
       max-width: 550px;
       margin-bottom: 23px;
-      color: #e1e8dc;
+      color: var(--hero-muted);
       font-size: 1.05rem;
     }
 
@@ -654,8 +682,8 @@
       padding: 11px 14px;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 9px;
-      background: rgba(16, 24, 18, .8);
-      color: #e3e8da;
+      background: var(--hero-panel);
+      color: var(--hero-ink);
       font-size: .85rem;
       backdrop-filter: blur(9px);
     }
@@ -667,7 +695,7 @@
       padding: 10px;
       border: 1px solid rgba(240,198,106,.24);
       border-radius: 13px;
-      background: rgba(9, 17, 12, .36);
+      background: var(--hero-panel);
       box-shadow: inset 0 0 24px rgba(240,198,106,.04), 0 12px 32px rgba(0,0,0,.14);
       backdrop-filter: blur(12px);
     }
@@ -680,8 +708,8 @@
       padding: 11px 14px;
       border: 1px solid rgba(255,255,255,.17);
       border-radius: 8px;
-      background: rgba(16, 24, 18, .4);
-      color: #fff9ec;
+      background: color-mix(in srgb, var(--hero-bg) 88%, transparent);
+      color: var(--hero-ink);
       font: inherit;
       font-weight: 750;
       text-align: center;
@@ -693,12 +721,12 @@
     .shortcut:hover {
       transform: translateY(-2px);
       border-color: rgba(240,198,106,.65);
-      background: rgba(255,255,255,.12);
+      background: color-mix(in srgb, var(--raised) 72%, transparent);
       box-shadow: 0 0 18px rgba(240,198,106,.13);
     }
 
-    .shortcut.discord { border-color: var(--gold); background: var(--gold); color: #241b0c; }
-    .shortcut.command { color: #fff9ec; }
+    .shortcut.discord { border-color: var(--gold); background: var(--gold); color: #111; }
+    .shortcut.command { color: var(--hero-ink); }
 
     .hero-chips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0 0 25px; }
 
@@ -707,7 +735,7 @@
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 30px;
       background: rgba(255,255,255,.06);
-      color: #fff6dd;
+      color: var(--hero-ink);
       font-size: .8rem;
     }
 
@@ -737,13 +765,13 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--paper);
-      box-shadow: 0 8px 24px rgba(13, 30, 18, .06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
     .card:hover {
       border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
-      box-shadow: 0 15px 28px rgba(13, 30, 18, .12);
+      box-shadow: 0 15px 28px rgba(0, 0, 0, .12);
     }
 
     .mode-card { padding: 23px; }
@@ -907,18 +935,18 @@
       gap: 25px;
       padding: 36px;
       overflow: hidden;
-      border: 1px solid rgba(240,198,106,.35);
+      border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--line));
       border-radius: 20px;
       background:
-        radial-gradient(circle at 84% 48%, rgba(217,75,75,.24), transparent 29%),
-        linear-gradient(120deg, #183d29, #1d3828 66%, #562329);
-      color: #fffaf0;
+        radial-gradient(circle at 84% 48%, var(--hero-red-glow), transparent 29%),
+        linear-gradient(120deg, var(--paper), var(--raised) 66%, var(--paper));
+      color: var(--ink);
     }
 
     .discord-card::before {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255,240,200,.55) 1px, transparent 1.5px);
+      background-image: radial-gradient(var(--holiday-grid) 1px, transparent 1.5px);
       background-size: 53px 49px;
       opacity: .27;
       content: "";
@@ -937,7 +965,7 @@
     }
 
     .discord-card h2 span { color: var(--gold); }
-    .discord-card p { max-width: 450px; color: #e2e8d9; }
+    .discord-card p { max-width: 450px; color: var(--muted); }
 
     .discord-art {
       display: grid;
@@ -947,14 +975,14 @@
       place-items: center;
       border: 1px solid rgba(240,198,106,.55);
       border-radius: 32px;
-      background: rgba(19, 38, 27, .55);
+      background: var(--raised);
       font-size: 4.3rem;
       transform: rotate(8deg);
     }
 
     .discord-art span { transform: rotate(-8deg); }
 
-    footer { border-top: 1px solid var(--line); background: #0c1510; color: #f5f2e7; }
+    footer { border-top: 1px solid var(--line); background: var(--deep); color: var(--ink); }
 
     .footer-grid {
       display: grid;
@@ -964,7 +992,7 @@
     }
 
     .footer-grid h3 { margin-bottom: 8px; font-size: .92rem; }
-    .footer-grid p, .footer-grid a, .footer-grid code { color: #c2c9bc; font-size: .84rem; }
+    .footer-grid p, .footer-grid a, .footer-grid code { color: var(--footer-text); font-size: .84rem; }
     .footer-grid a { display: block; margin: 4px 0; text-decoration: none; }
     .footer-grid a:hover { color: var(--gold); }
 
@@ -976,8 +1004,8 @@
       justify-content: space-between;
       gap: 12px;
       padding-block: 14px;
-      border-top: 1px solid rgba(255,255,255,.13);
-      color: #b6c0b3;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
       font-size: .78rem;
     }
 
@@ -996,7 +1024,7 @@
     }
 
     .cursor-snow {
-      color: #fff4ca;
+      color: var(--ink);
       font-size: 22px;
       line-height: 1;
       text-shadow: 0 0 7px #fff, 0 0 17px #f0c66a, 0 0 28px rgba(217,75,75,.8);
@@ -1036,14 +1064,14 @@
       transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
     }
 
-    html[data-theme="light"] .scroll-top { background: rgba(255,253,245,.94); }
+    html[data-theme="light"] .scroll-top { background: rgba(255,255,255,.94); }
     html[data-theme="light"] .command-palette { background: var(--paper); }
 
     html[data-theme="light"] .kits {
-      background: linear-gradient(125deg, #e7f2e5, #fffdf5 70%);
+      background: linear-gradient(125deg, #fff, #f2f2f2 70%);
     }
 
-    html[data-theme="light"] .discord-section { background: #e4eee6; }
+    html[data-theme="light"] .discord-section { background: #f2f2f2; }
 
     @media (max-width: 900px) {
       .nav-links { gap: 10px; }
@@ -1119,7 +1147,8 @@
       <span></span>
     </div>
     <div class="intro-title-stage">
-      <span class="intro-title" data-text="PEAKSMP WEB"><span class="intro-title-word intro-title-peak">PEAKSMP</span> <span class="intro-title-word intro-title-web">WEB</span></span>
+      <span class="intro-title" data-text="MERRY PEAKSMP"><span class="intro-title-word intro-title-merry">MERRY</span><span class="intro-title-word intro-title-brand">PEAKSMP</span></span>
+      <span class="intro-subtitle">A WINTER ADVENTURE AWAITS</span>
     </div>
   </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1493,6 +1522,7 @@
     function applyTheme(theme, save = true) {
       document.documentElement.dataset.theme = theme;
       const dark = theme === "dark";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#080808" : "#ffffff";
       themeButton.textContent = dark ? "☀" : "☾";
       themeButton.setAttribute("aria-pressed", String(dark));
       themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");

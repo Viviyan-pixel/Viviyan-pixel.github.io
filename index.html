@@ -77,9 +77,10 @@
       overflow: hidden;
       place-items: center;
       background:
-        radial-gradient(ellipse at 50% 48%, rgba(46,111,172,.35), transparent 36%),
-        radial-gradient(ellipse at 50% 110%, rgba(22,112,133,.25), transparent 58%),
-        #03060d;
+        radial-gradient(ellipse at 18% 20%, rgba(217,75,75,.2), transparent 34%),
+        radial-gradient(ellipse at 50% 48%, rgba(50,115,75,.44), transparent 42%),
+        radial-gradient(ellipse at 82% 100%, rgba(240,198,106,.17), transparent 48%),
+        #07130d;
       isolation: isolate;
       animation: intro-screen-exit .8s cubic-bezier(.7,0,.84,0) 3.15s forwards;
     }
@@ -88,8 +89,8 @@
       position: absolute;
       inset: -45%;
       background:
-        repeating-radial-gradient(ellipse at center, transparent 0 47px, rgba(110,190,255,.075) 48px 49px, transparent 50px 82px),
-        radial-gradient(ellipse at center, rgba(73,154,255,.2), transparent 55%);
+        repeating-radial-gradient(ellipse at center, transparent 0 47px, rgba(240,198,106,.075) 48px 49px, transparent 50px 82px),
+        radial-gradient(ellipse at center, rgba(50,115,75,.22), transparent 55%);
       content: "";
       animation: intro-nebula 4s ease-out both;
     }
@@ -100,7 +101,7 @@
       width: min(74vw, 780px);
       height: min(74vw, 780px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(105,195,255,.25), rgba(32,96,189,.1) 28%, transparent 68%);
+      background: radial-gradient(circle, rgba(240,198,106,.24), rgba(217,75,75,.1) 28%, transparent 68%);
       content: "";
       filter: blur(12px);
       animation: intro-core-pulse 2.8s ease-out both;
@@ -128,9 +129,9 @@
     .intro-portal span {
       position: absolute;
       inset: 0;
-      border: 1px solid rgba(142,213,255,.58);
+      border: 1px solid rgba(240,198,106,.72);
       border-radius: 50%;
-      box-shadow: 0 0 24px rgba(87,179,255,.22), inset 0 0 24px rgba(87,179,255,.12);
+      box-shadow: 0 0 24px rgba(240,198,106,.22), inset 0 0 24px rgba(50,115,75,.2);
       opacity: 0;
       transform: rotateX(67deg) scale(.18);
       animation: intro-ring-open 2.8s cubic-bezier(.14,.72,.26,1) both;
@@ -138,14 +139,16 @@
 
     .intro-portal span:nth-child(2) {
       inset: 10%;
-      border-color: rgba(165,226,255,.72);
+      border-color: rgba(217,75,75,.72);
+      box-shadow: 0 0 25px rgba(217,75,75,.2), inset 0 0 24px rgba(217,75,75,.14);
       animation-delay: .12s;
       animation-duration: 2.55s;
     }
 
     .intro-portal span:nth-child(3) {
       inset: 21%;
-      border-color: rgba(229,247,255,.8);
+      border-color: rgba(142,196,147,.82);
+      box-shadow: 0 0 24px rgba(101,186,116,.22), inset 0 0 24px rgba(101,186,116,.14);
       animation-delay: .23s;
       animation-duration: 2.3s;
     }
@@ -162,49 +165,78 @@
       position: relative;
       display: block;
       max-width: 100%;
-      color: #f8fbff;
+      color: #fffdf0;
       font-size: clamp(2rem, 9.5vw, 8.5rem);
       font-weight: 1000;
       letter-spacing: .045em;
       line-height: 1;
       text-align: center;
       text-shadow:
-        0 1px 0 #d9efff,
-        0 2px 0 #b3d6f4,
-        0 3px 0 #8ab8e5,
-        0 4px 0 #6598d1,
-        0 5px 0 #4979ba,
-        0 6px 0 #355e9d,
-        0 7px 0 #264980,
-        0 8px 0 #1c3767,
-        0 9px 0 #142950,
-        0 12px 0 #0d1d39,
+        0 1px 0 #f7f2d9,
+        0 2px 0 #e1ddb8,
+        0 3px 0 #afc8a9,
+        0 4px 0 #779d76,
+        0 5px 0 #4e8058,
+        0 6px 0 #326640,
+        0 7px 0 #245336,
+        0 8px 0 #19432c,
+        0 9px 0 #113521,
+        0 12px 0 #092617,
         0 22px 38px rgba(0,0,0,.78),
-        0 0 72px rgba(112,202,255,.62);
+        0 0 72px rgba(240,198,106,.42);
       transform-style: preserve-3d;
       white-space: nowrap;
       animation: intro-title-emerge 2.65s cubic-bezier(.13,.78,.22,1.1) both;
+    }
+
+    .intro-title-word { display: inline-block; }
+
+    .intro-title-peak {
+      color: #fffdf0;
+      text-shadow:
+        0 1px 0 #fff8df,
+        0 4px 0 #82a77f,
+        0 8px 0 #316743,
+        0 12px 0 #16452b,
+        0 16px 18px rgba(0,0,0,.65);
+    }
+
+    .intro-title-web {
+      padding-inline: .035em;
+      background: repeating-linear-gradient(
+        135deg,
+        #fff4d6 0 10px,
+        #f7e9c2 10px 17px,
+        #df4946 17px 27px,
+        #b82e36 27px 35px
+      );
+      background-clip: text;
+      color: #d94b4b;
+      filter: drop-shadow(0 0 12px rgba(217,75,75,.44));
+      text-shadow: 0 5px 0 rgba(112,35,27,.56), 0 12px 18px rgba(0,0,0,.62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .intro-title::before {
       position: absolute;
       z-index: -1;
       inset: 0;
-      color: #173a72;
+      color: #1b4d2e;
       content: attr(data-text);
       text-shadow:
-        0 2px 0 #102c59,
-        0 5px 0 #0b2147,
-        0 9px 0 #071833,
-        0 14px 0 #050f22;
+        0 2px 0 #153f27,
+        0 5px 0 #10351f,
+        0 9px 0 #0b2918,
+        0 14px 0 #061a10;
       transform: translate3d(16px, 24px, -56px);
-      -webkit-text-stroke: 1px rgba(141,210,255,.72);
+      -webkit-text-stroke: 1px rgba(240,198,106,.72);
     }
 
     .intro-title::after {
       position: absolute;
       inset: 0;
-      background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.18) 39%, #fff 48%, rgba(135,218,255,.6) 53%, transparent 68%);
+      background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.18) 39%, #fff6d8 48%, rgba(240,198,106,.72) 53%, transparent 68%);
       background-position: 130% 0;
       background-size: 230% 100%;
       color: transparent;
@@ -1092,7 +1124,7 @@
       <span></span>
     </div>
     <div class="intro-title-stage">
-      <span class="intro-title" data-text="PEAKSMP WEB">PEAKSMP WEB</span>
+      <span class="intro-title" data-text="PEAKSMP WEB"><span class="intro-title-word intro-title-peak">PEAKSMP</span> <span class="intro-title-word intro-title-web">WEB</span></span>
     </div>
   </div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1377,11 +1409,17 @@
       const starContext = introCanvas.getContext("2d");
 
       if (starContext) {
+        const colors = [
+          { hue: 0, saturation: 0, lightness: 100 },
+          { hue: 3, saturation: 82, lightness: 72 },
+          { hue: 43, saturation: 96, lightness: 72 },
+          { hue: 136, saturation: 72, lightness: 70 }
+        ];
         const stars = Array.from({ length: 110 }, () => ({
           x: Math.random() * 2 - 1,
           y: Math.random() * 2 - 1,
           depth: .12 + Math.random() * 1.65,
-          hue: Math.random() < .16 ? 43 : 202 + Math.random() * 18
+          color: colors[Math.floor(Math.random() * colors.length)]
         }));
         let canvasWidth = 0;
         let canvasHeight = 0;
@@ -1424,10 +1462,10 @@
             starContext.beginPath();
             starContext.moveTo(startX, startY);
             starContext.lineTo(endX, endY);
-            starContext.strokeStyle = `hsla(${star.hue}, 100%, 78%, ${alpha})`;
+            starContext.strokeStyle = `hsla(${star.color.hue}, ${star.color.saturation}%, ${star.color.lightness}%, ${alpha})`;
             starContext.lineWidth = Math.min(2.5, .55 + currentScale * 1.35);
             starContext.shadowBlur = star.depth < .5 ? 7 : 0;
-            starContext.shadowColor = `hsla(${star.hue}, 100%, 70%, ${alpha})`;
+            starContext.shadowColor = `hsla(${star.color.hue}, ${star.color.saturation}%, ${star.color.lightness}%, ${alpha})`;
             starContext.stroke();
           });
 

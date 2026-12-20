@@ -29,6 +29,8 @@
       --hero-red-glow: rgba(217,75,75,.12);
       --hero-green-glow: rgba(50,115,75,.2);
       --snow-color: rgba(255,255,255,.72);
+      --ice: #c9efff;
+      --ice-bright: #79d7ff;
       --intro-bg: #050505;
       --intro-title: #fff;
       --intro-extrude: #16452b;
@@ -56,6 +58,8 @@
       --hero-red-glow: rgba(169,47,56,.08);
       --hero-green-glow: rgba(40,99,67,.1);
       --snow-color: rgba(0,0,0,.38);
+      --ice: #155e79;
+      --ice-bright: #167da3;
       --intro-bg: #fff;
       --intro-title: #101010;
       --intro-extrude: #286343;
@@ -1135,6 +1139,345 @@
       .flake { display: none; }
       .reveal { opacity: 1; transform: none; }
     }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -18%, color-mix(in srgb, var(--ice-bright) 10%, transparent), transparent 45%),
+        radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--green) 8%, transparent), transparent 28%),
+        var(--page);
+    }
+
+    header {
+      border-bottom-color: color-mix(in srgb, var(--ice) 20%, var(--line));
+      background: color-mix(in srgb, var(--page) 84%, transparent);
+      box-shadow: 0 12px 35px rgba(0,0,0,.12);
+    }
+
+    .nav { min-height: 78px; }
+    .brand { letter-spacing: .12em; }
+    .brand img { border-radius: 14px; box-shadow: 0 0 22px color-mix(in srgb, var(--ice-bright) 22%, transparent); }
+    .nav-links a { transition: color .18s ease; }
+    .nav-links a:hover { color: var(--ice-bright); }
+
+    .button {
+      min-height: 48px;
+      padding-inline: 20px;
+      border-radius: 999px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    }
+
+    .button.red {
+      border-color: var(--red);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--red) 18%, transparent);
+    }
+
+    .button.ghost {
+      border-color: color-mix(in srgb, var(--ice) 34%, var(--line));
+      background: color-mix(in srgb, var(--paper) 60%, transparent);
+    }
+
+    .theme-toggle, .menu-toggle {
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ice) 12%, transparent);
+    }
+
+    .hero {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 79% 38%, color-mix(in srgb, var(--ice-bright) 18%, transparent), transparent 34%),
+        radial-gradient(ellipse at 15% 86%, var(--hero-red-glow), transparent 30%),
+        radial-gradient(ellipse at 93% 100%, var(--hero-green-glow), transparent 38%),
+        var(--hero-bg);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 40%, color-mix(in srgb, var(--ice) 5%, transparent) 50%, transparent 62%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      min-height: 640px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: clamp(30px, 5vw, 72px);
+      padding-block: 74px 48px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: .73rem;
+      font-weight: 850;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker .signal {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--green) 60%, transparent);
+    }
+
+    .hero-kicker .season {
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      color: var(--red);
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(2.6rem, 4.2vw, 4.8rem);
+      font-weight: 950;
+      line-height: .9;
+      letter-spacing: -.075em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--ice-bright);
+      text-shadow: 0 0 45px color-mix(in srgb, var(--ice-bright) 23%, transparent);
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      margin-bottom: 25px;
+      color: var(--hero-muted);
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .button:not(.red) { border-color: color-mix(in srgb, var(--ice-bright) 45%, var(--line)); }
+
+    .hero-visual {
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--ice) 32%, var(--line));
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 50% 24%, color-mix(in srgb, var(--ice-bright) 25%, transparent), transparent 29%),
+        linear-gradient(160deg, color-mix(in srgb, var(--paper) 72%, var(--green)), var(--paper) 58%, color-mix(in srgb, var(--paper) 80%, var(--red)));
+      box-shadow: 0 32px 80px rgba(0,0,0,.26), inset 0 0 50px color-mix(in srgb, var(--ice-bright) 8%, transparent);
+    }
+
+    .hero-visual::before {
+      position: absolute;
+      z-index: 1;
+      inset: 12px;
+      border: 1px solid color-mix(in srgb, var(--ice) 15%, transparent);
+      border-radius: 19px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      top: 16%;
+      width: clamp(140px, 37%, 205px);
+      border-radius: 26%;
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--paper) 55%, transparent), 0 25px 65px rgba(0,0,0,.4), 0 0 42px color-mix(in srgb, var(--ice-bright) 28%, transparent);
+      animation: lobby-logo-float 5s ease-in-out infinite;
+    }
+
+    .visual-label {
+      position: absolute;
+      z-index: 4;
+      top: 25px;
+      right: 27px;
+      left: 27px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--hero-muted);
+      font-size: .64rem;
+      font-weight: 850;
+      letter-spacing: .16em;
+    }
+
+    .visual-label span:last-child { color: var(--ice-bright); }
+
+    @keyframes lobby-logo-float {
+      50% { transform: translateX(-50%) translateY(-9px) translateZ(42px); }
+    }
+
+    .hero-caption {
+      right: 24px;
+      bottom: 23px;
+      left: 24px;
+      padding: 14px 16px;
+      border-color: color-mix(in srgb, var(--ice) 24%, var(--line));
+      border-radius: 13px;
+      background: var(--hero-panel);
+      box-shadow: 0 10px 35px rgba(0,0,0,.16);
+    }
+
+    .hero-caption::before {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 28px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 12px 0 0 var(--gold), 24px 0 0 var(--green);
+      content: "";
+    }
+
+    .shortcuts {
+      gap: 8px;
+      margin-top: 24px;
+      padding: 12px;
+      border-color: color-mix(in srgb, var(--ice) 24%, var(--line));
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--paper) 68%, transparent);
+      box-shadow: 0 18px 45px rgba(0,0,0,.13), inset 0 1px 0 color-mix(in srgb, var(--ice) 12%, transparent);
+    }
+
+    .shortcut {
+      min-height: 46px;
+      border-color: var(--line);
+      border-radius: 11px;
+      background: var(--raised);
+      font-size: .88rem;
+    }
+
+    .shortcut:hover {
+      border-color: var(--ice-bright);
+      background: color-mix(in srgb, var(--raised) 75%, var(--ice-bright));
+      box-shadow: 0 0 22px color-mix(in srgb, var(--ice-bright) 16%, transparent);
+    }
+
+    .shortcut.discord {
+      border-color: color-mix(in srgb, var(--gold) 60%, var(--line));
+      background: color-mix(in srgb, var(--gold) 14%, var(--raised));
+      color: var(--ink);
+    }
+
+    .hero-chips { gap: 10px; padding-bottom: 30px; }
+    .chip {
+      padding: 8px 13px;
+      border-color: color-mix(in srgb, var(--ice) 20%, var(--line));
+      background: color-mix(in srgb, var(--paper) 62%, transparent);
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .section { padding-block: clamp(64px, 8vw, 104px); }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2, .staff-intro h2 { font-size: clamp(2.2rem, 4.7vw, 4rem); }
+    .section-heading .eyebrow { letter-spacing: .2em; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-color: color-mix(in srgb, var(--ice) 13%, var(--line));
+      border-radius: 18px;
+      box-shadow: 0 14px 38px rgba(0,0,0,.08);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--ice-bright) 42%, var(--line));
+      box-shadow: 0 22px 48px rgba(0,0,0,.16), 0 0 28px color-mix(in srgb, var(--ice-bright) 8%, transparent);
+    }
+
+    .mode-card, .feature-card, .event-card { padding: 25px; }
+    .mode-card::before, .feature-card::before, .event-card::before {
+      position: absolute;
+      top: 0;
+      right: 20px;
+      left: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ice-bright), transparent);
+      opacity: .7;
+      content: "";
+    }
+
+    .mode-icon, .feature-icon { filter: drop-shadow(0 5px 12px color-mix(in srgb, var(--ice-bright) 22%, transparent)); }
+    .mode-tag, .subheading { color: var(--ice-bright); }
+
+    .kits {
+      border-color: color-mix(in srgb, var(--ice-bright) 28%, var(--line));
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--green) 13%, transparent), transparent 45%),
+        linear-gradient(125deg, var(--paper), var(--raised));
+      box-shadow: 0 22px 55px rgba(0,0,0,.1);
+    }
+
+    .kit-item { border-radius: 12px; }
+    .kit-item span { color: var(--ice-bright); }
+
+    .store-art {
+      min-height: 130px;
+      background:
+        radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ice-bright) 20%, transparent), transparent 40%),
+        radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--red) 11%, transparent), transparent 45%),
+        var(--raised);
+    }
+
+    .store-card:hover .store-art { background-color: color-mix(in srgb, var(--raised) 85%, var(--ice-bright)); }
+    .price { color: var(--ice-bright); }
+    .purchase { border-radius: 12px; }
+    .preview { border-radius: 10px; }
+
+    .connect-card, .staff-form {
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.1);
+    }
+
+    .address-row { border-radius: 12px; }
+    .address-row code, #copy-status, #form-status { color: var(--ice-bright); }
+
+    .discord-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .discord-card {
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.12);
+    }
+
+    footer { border-top-color: color-mix(in srgb, var(--ice) 18%, var(--line)); }
+
+    .command-palette {
+      border-color: color-mix(in srgb, var(--ice-bright) 38%, var(--line));
+      border-radius: 20px;
+      box-shadow: 0 30px 100px rgba(0,0,0,.42), 0 0 45px color-mix(in srgb, var(--ice-bright) 12%, transparent);
+    }
+
+    .palette-search:focus { border-color: var(--ice-bright); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice-bright) 16%, transparent); }
+    .scroll-top { border-radius: 50%; background: var(--paper); color: var(--ice-bright); }
+
+    html[data-theme="light"] .kits { background: linear-gradient(125deg, #fff, #f3f7f9 70%); }
+    html[data-theme="light"] .discord-section { background: #f3f6f7; }
+    html[data-theme="light"] .scroll-top { background: rgba(255,255,255,.96); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { min-height: 370px; }
+    }
+
+    @media (max-width: 620px) {
+      .hero-inner { padding-block: 54px 28px; }
+      .hero h1 { font-size: clamp(2.4rem, 11vw, 3.8rem); }
+      .hero-visual { min-height: 300px; }
+      .hero-kicker { flex-wrap: wrap; font-size: .63rem; }
+      .hero-actions { gap: 9px; }
+      .hero-actions .button { flex: 1 1 auto; }
+      .shortcuts { border-radius: 15px; }
+      .shortcut { padding: 9px 7px; font-size: .78rem; }
+      .section { padding-block: 58px; }
+      .store-art { min-height: 115px; }
+    }
   </style>
 </head>
 
@@ -1203,15 +1546,15 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="reveal">
-          <span class="eyebrow">🏔️ Welcome to PeakSMP</span>
-          <h1 class="visually-hidden">PeakSMP Minecraft Server</h1>
+          <div class="hero-kicker"><span class="signal" aria-hidden="true"></span><span>PEAKSMP NETWORK</span><span class="season">WINTER SEASON</span></div>
+          <h1>Enter the <span>Winterverse.</span></h1>
           <p class="hero-copy">
-            Battle in PvP, risk your hearts in Lifesteal, or build a cozy home
-            in Survival. Your next adventure is waiting on PeakSMP.
+            Find your next challenge in PvP, Lifesteal, and Survival. Your
+            crew, your world, your story — waiting at the summit.
           </p>
-          <div class="actions">
-            <a class="button" href="#connect">Join the server ↓</a>
-            <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+          <div class="hero-actions">
+            <a class="button" href="#connect">Enter the server <span aria-hidden="true">↗</span></a>
+            <a class="button ghost" href="https://discord.gg/c3FZRyZZvG" target="_blank" rel="noopener noreferrer">Join the community</a>
           </div>
 
           <div class="shortcuts" aria-label="Quick links">
@@ -1226,11 +1569,12 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" role="img" aria-label="PeakSMP logo in a festive winter landscape">
+        <div class="hero-visual reveal" role="img" aria-label="PeakSMP logo above a snowy mountain landscape">
+          <div class="visual-label" aria-hidden="true"><span>PEAKSMP / WORLD 01</span><span>WINTER LOBBY</span></div>
           <img class="hero-logo" src="peaksmp-logo.png" alt="">
           <div class="hill back"></div>
           <div class="hill"></div>
-          <div class="hero-caption">A little snow, a lot of adventure. Welcome to PeakSMP.</div>
+          <div class="hero-caption">A winter world for every kind of player.</div>
         </div>
       </div>
 

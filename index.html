@@ -364,10 +364,63 @@
       font-size: clamp(3.4rem, 8vw, 6.5rem);
       line-height: .92;
       letter-spacing: -.075em;
-      text-shadow: 0 3px 0 #344b37, 0 11px 26px rgba(0,0,0,.4);
+      perspective: 900px;
+      transform-style: preserve-3d;
     }
 
-    .hero h1 span { display: block; color: var(--gold); }
+    .hero h1 .hero-title {
+      position: relative;
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      color: #fff9ec;
+      text-shadow:
+        0 1px 0 #c6c4ac,
+        0 2px 0 #9c9b88,
+        0 3px 0 #747565,
+        0 4px 0 #55594b,
+        0 5px 0 #394536,
+        0 12px 24px rgba(0,0,0,.5);
+      transform-style: preserve-3d;
+      animation: hero-title-emerge .95s cubic-bezier(.16,.84,.28,1.18) both;
+    }
+
+    .hero h1 .hero-title::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      color: #376445;
+      content: attr(data-text);
+      transform: translate3d(9px, 12px, -24px);
+      -webkit-text-stroke: 1px rgba(151,205,158,.55);
+    }
+
+    .hero h1 .hero-title-accent {
+      color: var(--gold);
+      text-shadow:
+        0 1px 0 #db9d3e,
+        0 2px 0 #bd7d2c,
+        0 3px 0 #9a5d25,
+        0 4px 0 #76421f,
+        0 5px 0 #59331b,
+        0 12px 24px rgba(0,0,0,.5);
+      animation-delay: .14s;
+    }
+
+    .hero h1 .hero-title-accent::before { color: #a45b28; }
+
+    @keyframes hero-title-emerge {
+      from {
+        opacity: 0;
+        transform: rotateX(48deg) translate3d(0, 34px, -150px) scale(.78);
+        filter: blur(7px);
+      }
+      to {
+        opacity: 1;
+        transform: rotateX(0) translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+      }
+    }
 
     .hero-copy {
       max-width: 550px;
@@ -942,8 +995,8 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="reveal">
-          <span class="eyebrow">🎄 The holiday season is here</span>
-          <h1>Make this winter <span>legendary.</span></h1>
+          <span class="eyebrow">🏔️ Welcome to PeakSMP</span>
+          <h1 aria-label="PeakSMP Web"><span class="hero-title" data-text="PEAKSMP">PEAKSMP</span><span class="hero-title hero-title-accent" data-text="WEB">WEB</span></h1>
           <p class="hero-copy">
             Battle in PvP, risk your hearts in Lifesteal, or build a cozy home
             in Survival. Your next adventure is waiting on PeakSMP.

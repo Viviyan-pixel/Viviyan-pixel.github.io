@@ -77,40 +77,84 @@
       overflow: hidden;
       place-items: center;
       background:
-        radial-gradient(ellipse at 50% 46%, rgba(35,91,117,.48), transparent 38%),
-        radial-gradient(ellipse at 50% 100%, rgba(35,112,86,.38), transparent 54%),
-        #071018;
+        radial-gradient(ellipse at 50% 48%, rgba(46,111,172,.35), transparent 36%),
+        radial-gradient(ellipse at 50% 110%, rgba(22,112,133,.25), transparent 58%),
+        #03060d;
       isolation: isolate;
-      animation: intro-screen-exit .75s ease 2.15s forwards;
+      animation: intro-screen-exit .8s cubic-bezier(.7,0,.84,0) 3.15s forwards;
     }
 
     .intro-screen::before {
       position: absolute;
-      inset: -35%;
+      inset: -45%;
       background:
-        repeating-radial-gradient(ellipse at center, transparent 0 49px, rgba(110,190,224,.08) 50px 51px, transparent 52px 83px),
-        radial-gradient(ellipse at center, rgba(88,174,207,.14), transparent 57%);
+        repeating-radial-gradient(ellipse at center, transparent 0 47px, rgba(110,190,255,.075) 48px 49px, transparent 50px 82px),
+        radial-gradient(ellipse at center, rgba(73,154,255,.2), transparent 55%);
       content: "";
-      animation: intro-aura 2.4s ease-out both;
+      animation: intro-nebula 4s ease-out both;
     }
 
     .intro-screen::after {
       position: absolute;
-      width: min(78vw, 820px);
-      aspect-ratio: 1.9;
-      border: 1px solid rgba(133,205,234,.42);
+      z-index: 1;
+      width: min(74vw, 780px);
+      height: min(74vw, 780px);
       border-radius: 50%;
-      box-shadow: 0 0 55px rgba(67,160,197,.16), inset 0 0 55px rgba(67,160,197,.12);
+      background: radial-gradient(circle, rgba(105,195,255,.25), rgba(32,96,189,.1) 28%, transparent 68%);
       content: "";
-      transform: perspective(900px) rotateX(68deg) scale(.2);
-      animation: intro-ring 2s cubic-bezier(.16,.84,.28,1) both;
+      filter: blur(12px);
+      animation: intro-core-pulse 2.8s ease-out both;
+    }
+
+    .intro-stars {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .intro-portal {
+      position: absolute;
+      z-index: 2;
+      width: min(92vw, 1040px);
+      aspect-ratio: 1.8;
+      perspective: 1100px;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .intro-portal span {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(142,213,255,.58);
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgba(87,179,255,.22), inset 0 0 24px rgba(87,179,255,.12);
+      opacity: 0;
+      transform: rotateX(67deg) scale(.18);
+      animation: intro-ring-open 2.8s cubic-bezier(.14,.72,.26,1) both;
+    }
+
+    .intro-portal span:nth-child(2) {
+      inset: 10%;
+      border-color: rgba(165,226,255,.72);
+      animation-delay: .12s;
+      animation-duration: 2.55s;
+    }
+
+    .intro-portal span:nth-child(3) {
+      inset: 21%;
+      border-color: rgba(229,247,255,.8);
+      animation-delay: .23s;
+      animation-duration: 2.3s;
     }
 
     .intro-title-stage {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       max-width: 100%;
-      perspective: 1100px;
+      perspective: 1450px;
       transform-style: preserve-3d;
     }
 
@@ -118,59 +162,97 @@
       position: relative;
       display: block;
       max-width: 100%;
-      color: #f5f8ff;
-      font-size: clamp(2rem, 9vw, 8rem);
+      color: #f8fbff;
+      font-size: clamp(2rem, 9.5vw, 8.5rem);
       font-weight: 1000;
-      letter-spacing: .035em;
+      letter-spacing: .045em;
       line-height: 1;
       text-align: center;
       text-shadow:
-        0 1px 0 #bac9e8,
-        0 2px 0 #869bc7,
-        0 3px 0 #5c74a8,
-        0 4px 0 #3b558d,
-        0 5px 0 #263d6d,
-        0 18px 45px rgba(0,0,0,.7),
-        0 0 52px rgba(112,190,231,.42);
+        0 1px 0 #d9efff,
+        0 2px 0 #b3d6f4,
+        0 3px 0 #8ab8e5,
+        0 4px 0 #6598d1,
+        0 5px 0 #4979ba,
+        0 6px 0 #355e9d,
+        0 7px 0 #264980,
+        0 8px 0 #1c3767,
+        0 9px 0 #142950,
+        0 12px 0 #0d1d39,
+        0 22px 38px rgba(0,0,0,.78),
+        0 0 72px rgba(112,202,255,.62);
       transform-style: preserve-3d;
       white-space: nowrap;
-      animation: intro-title-emerge 1.8s cubic-bezier(.16,.84,.28,1.08) both;
+      animation: intro-title-emerge 2.65s cubic-bezier(.13,.78,.22,1.1) both;
     }
 
     .intro-title::before {
       position: absolute;
       z-index: -1;
       inset: 0;
-      color: #254879;
+      color: #173a72;
       content: attr(data-text);
-      transform: translate3d(12px, 20px, -42px);
-      -webkit-text-stroke: 1px rgba(141,198,236,.55);
+      text-shadow:
+        0 2px 0 #102c59,
+        0 5px 0 #0b2147,
+        0 9px 0 #071833,
+        0 14px 0 #050f22;
+      transform: translate3d(16px, 24px, -56px);
+      -webkit-text-stroke: 1px rgba(141,210,255,.72);
+    }
+
+    .intro-title::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.18) 39%, #fff 48%, rgba(135,218,255,.6) 53%, transparent 68%);
+      background-position: 130% 0;
+      background-size: 230% 100%;
+      color: transparent;
+      content: attr(data-text);
+      opacity: 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: intro-title-sheen 1.35s ease-in-out 1.45s both;
     }
 
     @keyframes intro-title-emerge {
       0% {
         opacity: 0;
-        filter: blur(18px);
-        transform: rotateX(35deg) translateZ(-850px) scale(.2);
+        filter: blur(24px);
+        transform: rotateX(32deg) rotateY(-16deg) translateZ(-1450px) scale(.12);
       }
-      55% {
+      42% {
         opacity: 1;
         filter: blur(0);
-        transform: rotateX(-5deg) translateZ(110px) scale(1.06);
+        transform: rotateX(-7deg) rotateY(5deg) translateZ(145px) scale(1.12);
       }
-      78% { transform: rotateX(2deg) translateZ(-12px) scale(.99); }
-      100% { transform: rotateX(0) translateZ(0) scale(1); }
+      61% { transform: rotateX(4deg) rotateY(-2deg) translateZ(-34px) scale(.96); }
+      79% { transform: rotateX(-1deg) translateZ(36px) scale(1.025); }
+      100% { transform: rotateX(0) rotateY(0) translateZ(0) scale(1); }
     }
 
-    @keyframes intro-ring {
-      0% { opacity: 0; transform: perspective(900px) rotateX(68deg) scale(.2); }
-      35% { opacity: .8; }
-      100% { opacity: .3; transform: perspective(900px) rotateX(68deg) scale(1.35); }
+    @keyframes intro-title-sheen {
+      20% { opacity: .9; }
+      100% { opacity: 0; background-position: -80% 0; }
     }
 
-    @keyframes intro-aura {
-      from { opacity: .15; transform: scale(.75) rotate(-8deg); }
+    @keyframes intro-ring-open {
+      0% { opacity: 0; transform: rotateX(67deg) rotateZ(-26deg) scale(.18); }
+      38% { opacity: .9; }
+      100% { opacity: .22; transform: rotateX(67deg) rotateZ(52deg) scale(1.42); }
+    }
+
+    @keyframes intro-nebula {
+      from { opacity: .18; transform: scale(.72) rotate(-12deg); }
       to { opacity: 1; transform: scale(1.08) rotate(0); }
+    }
+
+    @keyframes intro-core-pulse {
+      0% { opacity: 0; transform: scale(.12); }
+      42% { opacity: .85; transform: scale(1.08); }
+      68% { opacity: .25; transform: scale(1.32); }
+      100% { opacity: 0; transform: scale(1.8); }
     }
 
     @keyframes intro-screen-exit {
@@ -1003,6 +1085,12 @@
 
 <body>
   <div class="intro-screen" id="intro-screen" aria-hidden="true">
+    <canvas class="intro-stars" id="intro-stars"></canvas>
+    <div class="intro-portal">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
     <div class="intro-title-stage">
       <span class="intro-title" data-text="PEAKSMP WEB">PEAKSMP WEB</span>
     </div>
@@ -1272,7 +1360,11 @@
     const introContent = [...document.body.children]
       .filter((element) => element !== introScreen)
       .map((element) => [element, element.inert]);
+    let introFrame = 0;
+    let cleanupIntroStars = () => {};
     const finishIntro = () => {
+      if (introFrame) cancelAnimationFrame(introFrame);
+      cleanupIntroStars();
       document.body.classList.remove("intro-active");
       introContent.forEach(([element, wasInert]) => { element.inert = wasInert; });
       introScreen.remove();
@@ -1281,12 +1373,84 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finishIntro();
     } else {
+      const introCanvas = document.getElementById("intro-stars");
+      const starContext = introCanvas.getContext("2d");
+
+      if (starContext) {
+        const stars = Array.from({ length: 110 }, () => ({
+          x: Math.random() * 2 - 1,
+          y: Math.random() * 2 - 1,
+          depth: .12 + Math.random() * 1.65,
+          hue: Math.random() < .16 ? 43 : 202 + Math.random() * 18
+        }));
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let lastFrameTime = performance.now();
+        const animationStart = lastFrameTime;
+
+        const resizeIntroCanvas = () => {
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvasWidth = window.innerWidth;
+          canvasHeight = window.innerHeight;
+          introCanvas.width = Math.round(canvasWidth * pixelRatio);
+          introCanvas.height = Math.round(canvasHeight * pixelRatio);
+          starContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        };
+
+        const renderIntroStars = (time) => {
+          const frameScale = Math.min((time - lastFrameTime) / 16.67, 2.5);
+          lastFrameTime = time;
+          starContext.clearRect(0, 0, canvasWidth, canvasHeight);
+          starContext.globalCompositeOperation = "lighter";
+          starContext.lineCap = "round";
+
+          stars.forEach((star) => {
+            const previousDepth = star.depth;
+            star.depth -= .019 * frameScale;
+            if (star.depth < .1) {
+              star.x = Math.random() * 2 - 1;
+              star.y = Math.random() * 2 - 1;
+              star.depth = 1.35 + Math.random() * .5;
+            }
+
+            const previousScale = .34 / previousDepth;
+            const currentScale = .34 / star.depth;
+            const startX = canvasWidth / 2 + star.x * canvasWidth * previousScale * .43;
+            const startY = canvasHeight / 2 + star.y * canvasHeight * previousScale * .43;
+            const endX = canvasWidth / 2 + star.x * canvasWidth * currentScale * .43;
+            const endY = canvasHeight / 2 + star.y * canvasHeight * currentScale * .43;
+            const alpha = Math.min(.95, .18 + .42 / (star.depth + .1));
+
+            starContext.beginPath();
+            starContext.moveTo(startX, startY);
+            starContext.lineTo(endX, endY);
+            starContext.strokeStyle = `hsla(${star.hue}, 100%, 78%, ${alpha})`;
+            starContext.lineWidth = Math.min(2.5, .55 + currentScale * 1.35);
+            starContext.shadowBlur = star.depth < .5 ? 7 : 0;
+            starContext.shadowColor = `hsla(${star.hue}, 100%, 70%, ${alpha})`;
+            starContext.stroke();
+          });
+
+          if (time - animationStart < 3700) {
+            introFrame = requestAnimationFrame(renderIntroStars);
+          } else {
+            introFrame = 0;
+            starContext.clearRect(0, 0, canvasWidth, canvasHeight);
+          }
+        };
+
+        resizeIntroCanvas();
+        window.addEventListener("resize", resizeIntroCanvas, { passive: true });
+        cleanupIntroStars = () => window.removeEventListener("resize", resizeIntroCanvas);
+        introFrame = requestAnimationFrame(renderIntroStars);
+      }
+
       document.body.classList.add("intro-active");
       introContent.forEach(([element]) => { element.inert = true; });
       introScreen.addEventListener("animationend", (event) => {
         if (event.animationName === "intro-screen-exit") finishIntro();
       });
-      window.setTimeout(finishIntro, 3300);
+      window.setTimeout(finishIntro, 4350);
     }
 
     const SERVER_IP = "play.peaksmp.lol";
